@@ -52,3 +52,27 @@ anchorage:
   stop_sog_kn: 0.5
   min_vessels: 3     # 서로 다른 선박 3척 이상이 멈춘 적 있는 칸
   dilate_cells: 1    # 주변 1칸까지 확장
+
+ml:
+  groups: [C, T, P, F, X]   # AI 모델 대상 (요트·레저, 예인·작업선 제외 — 규칙과 동일한 이유)
+  step_min: 3               # 3분 격자 (NOAA 보고 간격 중앙값 179초에 맞춤, 2분은 빈칸 과다)
+  window_steps: 40          # 윈도우 = 2시간
+  stride_steps: 10          # 30분 간격으로 윈도우 생성
+  min_observed_ratio: 0.2   # 관측 비율이 이보다 낮은 윈도우 제외 (소실 윈도우는 남도록 낮게)
+  max_anchorage_ratio: 0.5  # 항만·정박지 안 비율이 이보다 높은 윈도우 제외 (정박 선박은 쉬운 정상이라 성능이 부풀려짐)
+  split: {train_days: 4, val_days: 1, test_days: 2}   # 1~4일 학습, 5일 검증(임계값), 6~7일 시험
+  seed: 42
+  synth:
+    per_type_train: 60        # 학습 날짜 주입 (지도학습 결합 모델용)
+    train_rounds: 2           # 같은 학습 항적에 다른 무작위 주입을 2회 → 표본 2배
+    per_type_val: 25
+    val_rounds: 3             # 검증 날짜에 다른 무작위 주입 3회 → 임계값 안정화 (1회 60건은 흔들림, DECISIONS.md)
+    per_type_test: 60
+    dark: {gap_min: [35, 90], offset_nm: [3.0, 8.0]}
+    deviation: {dur_min: [30, 90], offset_nm: [2.5, 6.0]}
+    loitering: {dur_min: [150, 240], radius_nm: [0.4, 1.2], sog_kn: [1.0, 3.0]}
+    rendezvous: {dur_min: [45, 120], dist_m: [80, 400]}
+  lstm: {in_steps: 20, out_steps: 7, rollout_steps: 16, hidden: 128, layers: 2, epochs: 15, train_stride: 1, batch: 512, lr: 0.001}
+  tae: {d_model: 64, heads: 4, layers: 2, latent: 16, epochs: 20, batch: 256, lr: 0.0005}
+  iforest: {n_estimators: 300}
+  gbm: {max_iter: 300, learning_rate: 0.05, max_leaf_nodes: 15}

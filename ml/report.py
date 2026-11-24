@@ -15,7 +15,7 @@ def update_metrics(key: str, value: dict) -> None:
     data = json.loads(text) if text else {}
     value = {**value, "measured_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     data[key] = value
-    METRICS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    METRICS.write_text(json.dumps(data, ensure_ascii=False, indent=2, default=_jsonable) + "\n", encoding="utf-8")
 
 
 def update_results_section(key: str, markdown: str) -> None:
@@ -29,3 +29,12 @@ def update_results_section(key: str, markdown: str) -> None:
     else:
         text = text.rstrip() + "\n\n" + block + "\n"
     RESULTS.write_text(text, encoding="utf-8")
+
+
+def _jsonable(o):
+    """numpy 값·배열을 JSON으로 바꾼다."""
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    if hasattr(o, "item"):
+        return o.item()
+    return str(o)

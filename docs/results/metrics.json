@@ -742,5 +742,340 @@
     "elapsed_sec": 11.0,
     "db_events_loaded": 613,
     "measured_at": "2026-11-24T10:30:59+00:00"
+  },
+  "phase5_evaluation": {
+    "device": "cuda",
+    "split_days": {
+      "train": [
+        "2023-01-01",
+        "2023-01-02",
+        "2023-01-03",
+        "2023-01-04"
+      ],
+      "val": [
+        "2023-01-05"
+      ],
+      "test": [
+        "2023-01-06",
+        "2023-01-07"
+      ]
+    },
+    "routes_trained_on_train_days": 84,
+    "injected": {
+      "val": {
+        "rendezvous": 72,
+        "dark": 38,
+        "loitering": 37,
+        "deviation": 36
+      },
+      "test": {
+        "rendezvous": 62,
+        "dark": 32,
+        "deviation": 32,
+        "loitering": 32
+      }
+    },
+    "val_rounds": 3,
+    "val_positive_windows": 783,
+    "windows": {
+      "train": 4090,
+      "val": 3595,
+      "test": 3301,
+      "test_positive": 678,
+      "test_negative": 2517,
+      "test_excluded_ambiguous": 106,
+      "test_positive_rate": 0.2122
+    },
+    "lstm": {
+      "train_samples": 36105,
+      "test_samples": 6094,
+      "horizon_min": 21,
+      "ade_nm": 0.426,
+      "fde_nm": 0.8274,
+      "dead_reckoning_ade_nm": 0.4562,
+      "dead_reckoning_fde_nm": 0.9149,
+      "rollout_horizon_min": 48,
+      "rollout_samples": 5634,
+      "rollout_ade_nm": 1.158,
+      "rollout_fde_nm": 2.6581,
+      "rollout_dead_reckoning_ade_nm": 1.3008,
+      "rollout_dead_reckoning_fde_nm": 2.9688,
+      "train_sec": 65.8
+    },
+    "tae_train_sec": 8.2,
+    "gbm_train_windows": 10008,
+    "gbm_train_positive": 1729,
+    "injected_train": {
+      "rendezvous": 168,
+      "dark": 84,
+      "deviation": 84,
+      "loitering": 84
+    },
+    "detection": {
+      "rules": {
+        "precision": 0.483,
+        "recall": 0.8776,
+        "f1": 0.623,
+        "tp": 595,
+        "fp": 637,
+        "fn": 83,
+        "average_precision": 0.6457,
+        "threshold": 0.56
+      },
+      "transformer_ae": {
+        "precision": 0.251,
+        "recall": 0.9189,
+        "f1": 0.3943,
+        "tp": 623,
+        "fp": 1859,
+        "fn": 55,
+        "average_precision": 0.3333,
+        "threshold": 0.3919
+      },
+      "isolation_forest": {
+        "precision": 0.3146,
+        "recall": 0.8245,
+        "f1": 0.4554,
+        "tp": 559,
+        "fp": 1218,
+        "fn": 119,
+        "average_precision": 0.3553,
+        "threshold": 0.6795
+      },
+      "ai_mean(TAE+IF)": {
+        "precision": 0.3246,
+        "recall": 0.7271,
+        "f1": 0.4488,
+        "tp": 493,
+        "fp": 1026,
+        "fn": 185,
+        "average_precision": 0.361,
+        "threshold": 0.6715
+      },
+      "hybrid_max(rules,AI)": {
+        "precision": 0.4653,
+        "recall": 0.5531,
+        "f1": 0.5054,
+        "tp": 375,
+        "fp": 431,
+        "fn": 303,
+        "average_precision": 0.4461,
+        "threshold": 0.8501
+      },
+      "hybrid_lr(stacked)": {
+        "precision": 0.5059,
+        "recall": 0.823,
+        "f1": 0.6266,
+        "tp": 558,
+        "fp": 545,
+        "fn": 120,
+        "average_precision": 0.6498,
+        "threshold": 0.5517
+      },
+      "hybrid_gbm(supervised)": {
+        "precision": 0.8739,
+        "recall": 0.8894,
+        "f1": 0.8816,
+        "tp": 603,
+        "fp": 87,
+        "fn": 75,
+        "average_precision": 0.9455,
+        "threshold": 0.8482
+      }
+    },
+    "best_method": "hybrid_gbm(supervised)",
+    "best_per_type": {
+      "dark": {
+        "windows": 135,
+        "recall": 0.963,
+        "rules_recall": 1.0,
+        "same_type_rule_recall": 1.0
+      },
+      "rendezvous": {
+        "windows": 142,
+        "recall": 0.9577,
+        "rules_recall": 0.993,
+        "same_type_rule_recall": 0.993
+      },
+      "deviation": {
+        "windows": 122,
+        "recall": 0.8443,
+        "rules_recall": 0.8115,
+        "same_type_rule_recall": 0.6639
+      },
+      "loitering": {
+        "windows": 279,
+        "recall": 0.8387,
+        "rules_recall": 0.9606,
+        "same_type_rule_recall": 0.9534
+      }
+    },
+    "best_false_positive_rate_on_normal_windows": 0.0346,
+    "f1_target": 0.85,
+    "f1_target_met": true,
+    "elapsed_sec": 192.2,
+    "measured_at": "2026-11-24T11:05:26+00:00"
+  },
+  "phase5_seed_7": {
+    "seed": 7,
+    "best_method": "hybrid_gbm(supervised)",
+    "detection": {
+      "rules": {
+        "precision": 0.5121,
+        "recall": 0.9149,
+        "f1": 0.6567,
+        "tp": 634,
+        "fp": 604,
+        "fn": 59,
+        "average_precision": 0.6533,
+        "threshold": 0.56
+      },
+      "transformer_ae": {
+        "precision": 0.2597,
+        "recall": 0.9365,
+        "f1": 0.4066,
+        "tp": 649,
+        "fp": 1850,
+        "fn": 44,
+        "average_precision": 0.3408,
+        "threshold": 0.3902
+      },
+      "isolation_forest": {
+        "precision": 0.3099,
+        "recall": 0.7778,
+        "f1": 0.4433,
+        "tp": 539,
+        "fp": 1200,
+        "fn": 154,
+        "average_precision": 0.3539,
+        "threshold": 0.6773
+      },
+      "ai_mean(TAE+IF)": {
+        "precision": 0.338,
+        "recall": 0.6566,
+        "f1": 0.4463,
+        "tp": 455,
+        "fp": 891,
+        "fn": 238,
+        "average_precision": 0.3722,
+        "threshold": 0.6921
+      },
+      "hybrid_max(rules,AI)": {
+        "precision": 0.4854,
+        "recall": 0.5051,
+        "f1": 0.495,
+        "tp": 350,
+        "fp": 371,
+        "fn": 343,
+        "average_precision": 0.4879,
+        "threshold": 0.8682
+      },
+      "hybrid_lr(stacked)": {
+        "precision": 0.5393,
+        "recall": 0.7922,
+        "f1": 0.6417,
+        "tp": 549,
+        "fp": 469,
+        "fn": 144,
+        "average_precision": 0.6629,
+        "threshold": 0.6153
+      },
+      "hybrid_gbm(supervised)": {
+        "precision": 0.9148,
+        "recall": 0.8672,
+        "f1": 0.8904,
+        "tp": 601,
+        "fp": 56,
+        "fn": 92,
+        "average_precision": 0.9553,
+        "threshold": 0.9123
+      }
+    },
+    "lstm_ade_nm": 0.4321,
+    "lstm_fde_nm": 0.841,
+    "dr_ade_nm": 0.4562,
+    "dr_fde_nm": 0.9149,
+    "measured_at": "2026-11-24T11:08:59+00:00"
+  },
+  "phase5_seed_2026": {
+    "seed": 2026,
+    "best_method": "hybrid_gbm(supervised)",
+    "detection": {
+      "rules": {
+        "precision": 0.4681,
+        "recall": 0.8706,
+        "f1": 0.6088,
+        "tp": 572,
+        "fp": 650,
+        "fn": 85,
+        "average_precision": 0.6072,
+        "threshold": 0.5
+      },
+      "transformer_ae": {
+        "precision": 0.3106,
+        "recall": 0.5327,
+        "f1": 0.3924,
+        "tp": 350,
+        "fp": 777,
+        "fn": 307,
+        "average_precision": 0.3242,
+        "threshold": 0.7443
+      },
+      "isolation_forest": {
+        "precision": 0.3205,
+        "recall": 0.6712,
+        "f1": 0.4338,
+        "tp": 441,
+        "fp": 935,
+        "fn": 216,
+        "average_precision": 0.3549,
+        "threshold": 0.7579
+      },
+      "ai_mean(TAE+IF)": {
+        "precision": 0.3115,
+        "recall": 0.7534,
+        "f1": 0.4408,
+        "tp": 495,
+        "fp": 1094,
+        "fn": 162,
+        "average_precision": 0.3545,
+        "threshold": 0.6601
+      },
+      "hybrid_max(rules,AI)": {
+        "precision": 0.4544,
+        "recall": 0.516,
+        "f1": 0.4833,
+        "tp": 339,
+        "fp": 407,
+        "fn": 318,
+        "average_precision": 0.4225,
+        "threshold": 0.8653
+      },
+      "hybrid_lr(stacked)": {
+        "precision": 0.5098,
+        "recall": 0.7549,
+        "f1": 0.6086,
+        "tp": 496,
+        "fp": 477,
+        "fn": 161,
+        "average_precision": 0.6455,
+        "threshold": 0.6175
+      },
+      "hybrid_gbm(supervised)": {
+        "precision": 0.8415,
+        "recall": 0.8889,
+        "f1": 0.8645,
+        "tp": 584,
+        "fp": 110,
+        "fn": 73,
+        "average_precision": 0.9319,
+        "threshold": 0.7436
+      }
+    },
+    "lstm_ade_nm": 0.4321,
+    "lstm_fde_nm": 0.8439,
+    "dr_ade_nm": 0.4562,
+    "dr_fde_nm": 0.9149,
+    "measured_at": "2026-11-24T11:12:22+00:00"
   }
 }

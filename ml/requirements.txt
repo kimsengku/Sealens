@@ -6,3 +6,5 @@ pytest==8.3.4
 scikit-learn==1.6.0
 matplotlib==3.10.0
 psycopg[binary]==3.2.3
+torch==2.6.0  # CUDA: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+joblib

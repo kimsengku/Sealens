@@ -9,7 +9,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 2: AIS 데이터 파이프라인 (NOAA 완료, 해수부 검증 대기)
 - [x] Phase 3: 정상 항로 학습 + 수신 커버리지 맵
 - [x] Phase 4: 이상행위 탐지 규칙 5종
-- [ ] Phase 5: AI 모델 + 합성 이상 데이터 + 평가
+- [x] Phase 5: AI 모델 + 합성 이상 데이터 + 평가 (F1 0.882)
+- [ ] Phase 6: 위험도·SHAP·자동 요약
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -64,6 +65,15 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - 규칙: `backend/app/rules/` (dark·rendezvous·deviation·loitering·static)
 - 임계값: `backend/app/config/thresholds.yaml`
 - 테스트: `cd backend && ..\.venv\Scripts\python -m pytest -q` (Docker: `docker compose exec -e SEALENS_REQUIRE_DB=1 backend pytest -q`)
+
+## AI 모델·평가 (Phase 5)
+GPU(CUDA) 사용 시 PyTorch는 별도 설치: `.venv\Scripts\python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124`
+```
+.venv\Scripts\python -m ml.evaluate --out docs/results/metrics.json   # 합성 이상 주입 → 학습 → 평가 (약 3분, GPU)
+.venv\Scripts\python -m ml.evaluate --seed 7                           # 재현성 확인 (모델은 덮어쓰지 않음)
+```
+- 모델: `ml/models/` (LSTM 항적 예측, Transformer AE), 합성 이상: `ml/synth.py`, 윈도우 특징: `ml/features.py`
+- 저장: `ml/artifacts/models/` (`*.pt`, `*.joblib`은 git 제외 — 위 명령으로 다시 생성)
 
 ## 폴더
 ```
