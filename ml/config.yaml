@@ -25,6 +25,7 @@ routes:
   groups: [C, T, P, G, F, X]   # 요트·레저(Y)는 정해진 항로가 없어 제외
   group_merge: {T: C}          # 유조선은 화물선과 같은 통항분리수역을 써서 함께 학습 (DECISIONS.md)
   min_route_vessels: 3         # 이보다 적은 선박이 지나간 군집은 항로로 보지 않음
+  holdout_days: 2              # 마지막 N일은 검증용 (학습에 쓰지 않고 차선 포함률 측정)
   min_sog_kn: 3.0              # 이보다 느린 점(정박·표류)은 항로 학습에서 제외
   resample_sec: 120            # 항해별로 2분에 한 점만 사용 (보고 빈도 차이 보정)
   heading_weight_nm: 5.0       # 침로 차이를 거리처럼 반영하는 가중치 (반대 방향 차선 분리)

@@ -2,7 +2,12 @@
   "phase2_noaa": {
     "source_files": [
       "AIS_2023_01_01.zip",
-      "AIS_2023_01_02.zip"
+      "AIS_2023_01_02.zip",
+      "AIS_2023_01_03.zip",
+      "AIS_2023_01_04.zip",
+      "AIS_2023_01_05.zip",
+      "AIS_2023_01_06.zip",
+      "AIS_2023_01_07.zip"
     ],
     "region": "US West - LA/Long Beach approaches",
     "bbox": {
@@ -19,55 +24,254 @@
       "AIS_2023_01_02.zip": {
         "total": 7861566,
         "in_region": 321475
+      },
+      "AIS_2023_01_03.zip": {
+        "total": 7764316,
+        "in_region": 317277
+      },
+      "AIS_2023_01_04.zip": {
+        "total": 7866609,
+        "in_region": 317367
+      },
+      "AIS_2023_01_05.zip": {
+        "total": 7155930,
+        "in_region": 304574
+      },
+      "AIS_2023_01_06.zip": {
+        "total": 8484361,
+        "in_region": 327755
+      },
+      "AIS_2023_01_07.zip": {
+        "total": 8485661,
+        "in_region": 322908
       }
     },
-    "rows_total": 16018075,
-    "rows_in_region": 630030,
-    "vessels_in_region_raw": 788,
+    "rows_total": 55774952,
+    "rows_in_region": 2219911,
+    "vessels_in_region_raw": 1065,
     "missing_rate_after_normalize": {
-      "sog": 0.0015,
-      "cog": 0.2315,
-      "heading": 0.6761,
+      "sog": 0.0013,
+      "cog": 0.2273,
+      "heading": 0.6594,
       "vessel_type": 0.0,
-      "status": 0.5128,
-      "length": 0.1262,
-      "width": 0.235,
-      "draft": 0.727
+      "status": 0.5018,
+      "length": 0.1232,
+      "width": 0.2319,
+      "draft": 0.7188
     },
-    "removed_invalid_mmsi": 173,
+    "removed_invalid_mmsi": 943,
     "removed_invalid_position": 0,
-    "removed_sog_over_max": 2,
-    "removed_duplicates": 28,
-    "removed_position_spikes": 1022,
-    "trips_before_min_points": 886,
-    "removed_short_trip_points": 194,
-    "trips": 834,
-    "rows_final": 628611,
-    "vessels_final": 751,
+    "removed_sog_over_max": 15,
+    "removed_duplicates": 144,
+    "removed_position_spikes": 1993,
+    "trips_before_min_points": 1669,
+    "removed_short_trip_points": 781,
+    "trips": 1425,
+    "rows_final": 2216035,
+    "vessels_final": 980,
     "time_start": "2023-01-01 00:00:00+00:00",
-    "time_end": "2023-01-02 23:59:59+00:00",
+    "time_end": "2023-01-07 23:59:59+00:00",
     "report_interval_sec": {
       "median": 179.0,
-      "p90": 356.0
+      "p90": 357.0
     },
     "vessels_by_type_group": {
-      "요트·레저": 475,
-      "여객선": 71,
-      "화물선": 58,
-      "기타·미상": 49,
-      "예인·작업선": 49,
-      "유조선": 25,
-      "어선": 24
+      "요트·레저": 603,
+      "화물선": 91,
+      "여객선": 86,
+      "기타·미상": 70,
+      "예인·작업선": 63,
+      "유조선": 36,
+      "어선": 31
     },
     "sample": {
-      "rows": 2870,
-      "vessels": 13,
-      "bytes": 80013
+      "rows": 3642,
+      "vessels": 11,
+      "bytes": 99037
     },
-    "elapsed_sec": 39.7,
-    "measured_at": "2026-11-24T10:01:35+00:00"
+    "elapsed_sec": 141.2,
+    "measured_at": "2026-11-24T10:22:30+00:00"
   },
   "phase3_routes": {
+    "points_used": 114286,
+    "routes_total": 138,
+    "per_group": {
+      "C": {
+        "points": 47522,
+        "clusters": 47,
+        "dropped_few_vessel_clusters": 29,
+        "noise_ratio": 0.3242
+      },
+      "P": {
+        "points": 27597,
+        "clusters": 51,
+        "dropped_few_vessel_clusters": 22,
+        "noise_ratio": 0.4806
+      },
+      "G": {
+        "points": 27357,
+        "clusters": 22,
+        "dropped_few_vessel_clusters": 23,
+        "noise_ratio": 0.3839
+      },
+      "F": {
+        "points": 2270,
+        "clusters": 2,
+        "dropped_few_vessel_clusters": 2,
+        "noise_ratio": 0.0057
+      },
+      "X": {
+        "points": 9540,
+        "clusters": 16,
+        "dropped_few_vessel_clusters": 24,
+        "noise_ratio": 0.3553
+      }
+    },
+    "insample_corridor": {
+      "C": {
+        "points": 47522,
+        "inside_ratio": 0.6025,
+        "within_1nm_ratio": 0.6841,
+        "median_deviation_nm": 0.233
+      },
+      "F": {
+        "points": 2270,
+        "inside_ratio": 0.3692,
+        "within_1nm_ratio": 0.2229,
+        "median_deviation_nm": 2.676
+      },
+      "G": {
+        "points": 27357,
+        "inside_ratio": 0.5048,
+        "within_1nm_ratio": 0.6519,
+        "median_deviation_nm": 0.4
+      },
+      "P": {
+        "points": 27597,
+        "inside_ratio": 0.4556,
+        "within_1nm_ratio": 0.5874,
+        "median_deviation_nm": 0.565
+      },
+      "X": {
+        "points": 9540,
+        "inside_ratio": 0.3166,
+        "within_1nm_ratio": 0.3683,
+        "median_deviation_nm": 6.258
+      },
+      "all": {
+        "points": 114286,
+        "inside_ratio": 0.5151,
+        "within_1nm_ratio": 0.6175
+      }
+    },
+    "holdout": {
+      "train_days": [
+        "2023-01-01",
+        "2023-01-02",
+        "2023-01-03",
+        "2023-01-04",
+        "2023-01-05"
+      ],
+      "test_days": [
+        "2023-01-06",
+        "2023-01-07"
+      ],
+      "routes_trained": 97,
+      "per_group_train": {
+        "C": {
+          "points": 33917,
+          "clusters": 37,
+          "dropped_few_vessel_clusters": 20,
+          "noise_ratio": 0.2808
+        },
+        "P": {
+          "points": 18195,
+          "clusters": 32,
+          "dropped_few_vessel_clusters": 20,
+          "noise_ratio": 0.4056
+        },
+        "G": {
+          "points": 18211,
+          "clusters": 17,
+          "dropped_few_vessel_clusters": 16,
+          "noise_ratio": 0.3381
+        },
+        "F": {
+          "points": 1495,
+          "clusters": 2,
+          "dropped_few_vessel_clusters": 1,
+          "noise_ratio": 0.002
+        },
+        "X": {
+          "points": 4775,
+          "clusters": 9,
+          "dropped_few_vessel_clusters": 9,
+          "noise_ratio": 0.3223
+        }
+      },
+      "corridor": {
+        "C": {
+          "points": 13605,
+          "inside_ratio": 0.5034,
+          "within_1nm_ratio": 0.5778,
+          "median_deviation_nm": 0.378
+        },
+        "F": {
+          "points": 775,
+          "inside_ratio": 0.1665,
+          "within_1nm_ratio": 0.0439,
+          "median_deviation_nm": 7.544
+        },
+        "G": {
+          "points": 9146,
+          "inside_ratio": 0.4071,
+          "within_1nm_ratio": 0.5641,
+          "median_deviation_nm": 0.665
+        },
+        "P": {
+          "points": 9402,
+          "inside_ratio": 0.4071,
+          "within_1nm_ratio": 0.4815,
+          "median_deviation_nm": 1.117
+        },
+        "X": {
+          "points": 4765,
+          "inside_ratio": 0.1303,
+          "within_1nm_ratio": 0.1685,
+          "median_deviation_nm": 19.503
+        },
+        "all": {
+          "points": 37693,
+          "inside_ratio": 0.4019,
+          "within_1nm_ratio": 0.4877
+        }
+      }
+    },
+    "elapsed_sec": 28.1,
+    "measured_at": "2026-11-24T10:24:53+00:00"
+  },
+  "phase3_coverage": {
+    "cells_with_data": 1335,
+    "cells_by_status": {
+      "unknown": 761,
+      "good": 571,
+      "poor": 3
+    },
+    "msgs_by_status": {
+      "good": 2104031,
+      "poor": 73629,
+      "unknown": 36950
+    },
+    "weighted_gap_rate_by_status": {
+      "good": 0.0099,
+      "poor": 0.0509,
+      "unknown": 0.0082
+    },
+    "total_intervals": 2214610,
+    "elapsed_sec": 2.8,
+    "measured_at": "2026-11-24T10:23:10+00:00"
+  },
+  "phase3_routes_2day": {
     "points_used": 30132,
     "routes_total": 53,
     "per_group": {
@@ -214,7 +418,7 @@
     "elapsed_sec": 3.3,
     "measured_at": "2026-11-24T10:06:51+00:00"
   },
-  "phase3_coverage": {
+  "phase3_coverage_2day": {
     "cells_with_data": 758,
     "cells_by_status": {
       "unknown": 498,
@@ -231,5 +435,73 @@
     "total_intervals": 627777,
     "elapsed_sec": 1.4,
     "measured_at": "2026-11-24T10:07:25+00:00"
+  },
+  "phase2_noaa_2day": {
+    "source_files": [
+      "AIS_2023_01_01.zip",
+      "AIS_2023_01_02.zip"
+    ],
+    "region": "US West - LA/Long Beach approaches",
+    "bbox": {
+      "lat_min": 32.8,
+      "lat_max": 34.6,
+      "lon_min": -120.8,
+      "lon_max": -117.4
+    },
+    "rows_per_file": {
+      "AIS_2023_01_01.zip": {
+        "total": 8156509,
+        "in_region": 308555
+      },
+      "AIS_2023_01_02.zip": {
+        "total": 7861566,
+        "in_region": 321475
+      }
+    },
+    "rows_total": 16018075,
+    "rows_in_region": 630030,
+    "vessels_in_region_raw": 788,
+    "missing_rate_after_normalize": {
+      "sog": 0.0015,
+      "cog": 0.2315,
+      "heading": 0.6761,
+      "vessel_type": 0.0,
+      "status": 0.5128,
+      "length": 0.1262,
+      "width": 0.235,
+      "draft": 0.727
+    },
+    "removed_invalid_mmsi": 173,
+    "removed_invalid_position": 0,
+    "removed_sog_over_max": 2,
+    "removed_duplicates": 28,
+    "removed_position_spikes": 1022,
+    "trips_before_min_points": 886,
+    "removed_short_trip_points": 194,
+    "trips": 834,
+    "rows_final": 628611,
+    "vessels_final": 751,
+    "time_start": "2023-01-01 00:00:00+00:00",
+    "time_end": "2023-01-02 23:59:59+00:00",
+    "report_interval_sec": {
+      "median": 179.0,
+      "p90": 356.0
+    },
+    "vessels_by_type_group": {
+      "요트·레저": 475,
+      "여객선": 71,
+      "화물선": 58,
+      "기타·미상": 49,
+      "예인·작업선": 49,
+      "유조선": 25,
+      "어선": 24
+    },
+    "sample": {
+      "rows": 2870,
+      "vessels": 13,
+      "bytes": 80013
+    },
+    "elapsed_sec": 39.7,
+    "measured_at": "2026-11-24T10:01:35+00:00"
   }
 }

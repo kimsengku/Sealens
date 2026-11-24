@@ -250,11 +250,15 @@ def main() -> None:
     points = prepare_points(tracks, cfg)
     days = sorted(points["ts"].dt.normalize().unique())
 
-    # 1) 일반화 확인: 첫날로 학습 → 다음 날 점이 차선 안에 드는 비율
-    train, test = points[points["ts"].dt.normalize() == days[0]], points[points["ts"].dt.normalize() == days[-1]]
+    # 1) 일반화 확인: 앞쪽 날짜로 학습 → 뒤쪽 날짜(holdout_days) 점이 차선 안에 드는 비율
+    n_test = min(cfg.get("holdout_days", 1), len(days) - 1)
+    train_days, test_days = days[:-n_test], days[-n_test:]
+    day = points["ts"].dt.normalize()
+    train, test = points[day.isin(train_days)], points[day.isin(test_days)]
     r_train, s_train = fit_routes(train, frame, cfg)
     holdout = evaluate_corridor(RouteModel(r_train, frame, cfg["max_heading_diff_deg"]), test)
-    print(f"첫날 학습 항로 {len(r_train)}개 → 다음 날 차선 포함률 {holdout['all']['inside_ratio']}")
+    split_label = f"{len(train_days)}일 학습→{len(test_days)}일 검증"
+    print(f"{split_label}: 항로 {len(r_train)}개, 검증 차선 포함률 {holdout['all']['inside_ratio']}")
 
     # 2) 최종 모델: 전체 기간으로 학습
     routes, s_all = fit_routes(points, frame, cfg)
@@ -272,7 +276,7 @@ def main() -> None:
         "routes_total": len(routes),
         "per_group": s_all,
         "insample_corridor": insample,
-        "holdout": {"train_day": str(days[0].date()), "test_day": str(days[-1].date()),
+        "holdout": {"train_days": [str(d.date()) for d in train_days], "test_days": [str(d.date()) for d in test_days],
                     "routes_trained": len(r_train), "per_group_train": s_train, "corridor": holdout},
         "elapsed_sec": round(time.time() - t0, 1),
     }
@@ -292,11 +296,11 @@ def main() -> None:
 ## Phase 3 · 정상 항로 학습 (HDBSCAN)
 측정: `python -m ml.routes` · 움직이는 점(SOG ≥ {cfg['min_sog_kn']}kn, {cfg['resample_sec']}초 간격) {len(points):,}개 · 처리 {stats['elapsed_sec']}초
 
-| 선종 그룹 | 학습 점 수 | 항로 수 (선박 부족 제외 군집) | 노이즈 비율 | 차선 포함률(학습 데이터) | 차선 포함률(첫날 학습→다음 날) | 1NM 이내(첫날 학습→다음 날) |
+| 선종 그룹 | 학습 점 수 | 항로 수 (선박 부족 제외 군집) | 노이즈 비율 | 차선 포함률(학습 데이터) | 차선 포함률({split_label}) | 1NM 이내({split_label}) |
 |---|---|---|---|---|---|---|
 {chr(10).join(rows)}
 
-- 전체 항로 {len(routes)}개, 차선 포함률(학습 데이터) {insample['all']['inside_ratio']:.1%}, 첫날 학습→다음 날 {holdout['all']['inside_ratio']:.1%} (1NM 이내 {holdout['all']['within_1nm_ratio']:.1%})
+- 전체 항로 {len(routes)}개, 차선 포함률(학습 데이터) {insample['all']['inside_ratio']:.1%}, {split_label} {holdout['all']['inside_ratio']:.1%} (1NM 이내 {holdout['all']['within_1nm_ratio']:.1%})
 - 항로 인정 조건: 서로 다른 선박 {cfg['min_route_vessels']}척 이상이 지나간 군집
 - 차선 포함률: 점이 같은 선종·같은 진행 방향(±{cfg['max_heading_diff_deg']}°) 항로의 차선 폭 안에 드는 비율
 - 이미지: `docs/results/img/phase3_routes.png`
