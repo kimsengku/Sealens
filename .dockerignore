@@ -1,0 +1,10 @@
+.git
+.venv
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+data
+docs
+frontend/dist
+mobile-pwa/dist

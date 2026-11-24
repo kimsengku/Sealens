@@ -503,5 +503,244 @@
     },
     "elapsed_sec": 39.7,
     "measured_at": "2026-11-24T10:01:35+00:00"
+  },
+  "phase4_anchorage": {
+    "zone_cells": 301,
+    "stopped_points_inside_ratio": 0.9839,
+    "measured_at": "2026-11-24T10:26:56+00:00"
+  },
+  "phase4_rules": {
+    "days": 7,
+    "vessels": 980,
+    "vessel_days": 4935,
+    "events_total": 491,
+    "per_type": {
+      "dark": {
+        "events": 131,
+        "vessels": 65,
+        "per_1000_vessel_days": 26.55,
+        "score_median": 60.0,
+        "score_ge_70": 30,
+        "duration_min_median": 46.5
+      },
+      "rendezvous": {
+        "events": 5,
+        "vessels": 7,
+        "per_1000_vessel_days": 1.01,
+        "score_median": 75.0,
+        "score_ge_70": 3,
+        "duration_min_median": 105.0
+      },
+      "deviation": {
+        "events": 184,
+        "vessels": 60,
+        "per_1000_vessel_days": 37.28,
+        "score_median": 77.0,
+        "score_ge_70": 154,
+        "duration_min_median": 44.75
+      },
+      "loitering": {
+        "events": 167,
+        "vessels": 44,
+        "per_1000_vessel_days": 33.84,
+        "score_median": 48.0,
+        "score_ge_70": 24,
+        "duration_min_median": 135.2
+      },
+      "static_mismatch": {
+        "events": 4,
+        "vessels": 4,
+        "per_1000_vessel_days": 0.81,
+        "score_median": 50.0,
+        "score_ge_70": 0,
+        "duration_min_median": 8296.650000000001
+      }
+    },
+    "timing_sec": {
+      "dark": 1.1,
+      "rendezvous": 0.6,
+      "deviation": 4.2,
+      "loitering": 1.5,
+      "static_mismatch": 1.7
+    },
+    "examples": [
+      {
+        "type": "dark",
+        "vessels": [
+          "P-0009"
+        ],
+        "score": 90,
+        "reasons": [
+          "AIS 37분 끊김",
+          "수신 양호 해역에서 소실",
+          "소실 직전 감속 16→2kn",
+          "재수신 위치가 예측 위치와 3.1NM 차이"
+        ]
+      },
+      {
+        "type": "rendezvous",
+        "vessels": [
+          "P-0063",
+          "P-0072"
+        ],
+        "score": 75,
+        "reasons": [
+          "항만 밖 두 선박 149m 이내 470분 저속 체류"
+        ]
+      },
+      {
+        "type": "deviation",
+        "vessels": [
+          "C-0001"
+        ],
+        "score": 85,
+        "reasons": [
+          "학습된 정상 항로 대비 7.9NM 편차",
+          "차선 폭의 19.8배",
+          "182분 지속"
+        ]
+      },
+      {
+        "type": "loitering",
+        "vessels": [
+          "C-0008"
+        ],
+        "score": 85,
+        "reasons": [
+          "반경 2.5NM 안에서 7시간 5분 저속 선회",
+          "항만·정박지 밖"
+        ]
+      },
+      {
+        "type": "static_mismatch",
+        "vessels": [
+          "C-0053"
+        ],
+        "score": 50,
+        "reasons": [
+          "화물선으로 신고했으나 길이 22m"
+        ]
+      }
+    ],
+    "elapsed_sec": 11.1,
+    "db_events_loaded": 491,
+    "measured_at": "2026-11-24T10:31:42+00:00"
+  },
+  "phase4_rules_v1": {
+    "days": 7,
+    "vessels": 980,
+    "vessel_days": 4935,
+    "events_total": 613,
+    "per_type": {
+      "dark": {
+        "events": 131,
+        "vessels": 65,
+        "per_1000_vessel_days": 26.55,
+        "score_median": 60.0,
+        "score_ge_70": 30,
+        "duration_min_median": 46.5
+      },
+      "rendezvous": {
+        "events": 5,
+        "vessels": 7,
+        "per_1000_vessel_days": 1.01,
+        "score_median": 75.0,
+        "score_ge_70": 3,
+        "duration_min_median": 105.0
+      },
+      "deviation": {
+        "events": 306,
+        "vessels": 82,
+        "per_1000_vessel_days": 62.01,
+        "score_median": 92.5,
+        "score_ge_70": 293,
+        "duration_min_median": 38.1
+      },
+      "loitering": {
+        "events": 167,
+        "vessels": 44,
+        "per_1000_vessel_days": 33.84,
+        "score_median": 48.0,
+        "score_ge_70": 24,
+        "duration_min_median": 135.2
+      },
+      "static_mismatch": {
+        "events": 4,
+        "vessels": 4,
+        "per_1000_vessel_days": 0.81,
+        "score_median": 50.0,
+        "score_ge_70": 0,
+        "duration_min_median": 8296.650000000001
+      }
+    },
+    "timing_sec": {
+      "dark": 1.2,
+      "rendezvous": 0.6,
+      "deviation": 4.5,
+      "loitering": 1.2,
+      "static_mismatch": 1.4
+    },
+    "examples": [
+      {
+        "type": "dark",
+        "vessels": [
+          "P-0009"
+        ],
+        "score": 90,
+        "reasons": [
+          "AIS 37분 끊김",
+          "수신 양호 해역에서 소실",
+          "소실 직전 감속 16→2kn",
+          "재수신 위치가 예측 위치와 3.1NM 차이"
+        ]
+      },
+      {
+        "type": "rendezvous",
+        "vessels": [
+          "P-0063",
+          "P-0072"
+        ],
+        "score": 75,
+        "reasons": [
+          "항만 밖 두 선박 149m 이내 470분 저속 체류"
+        ]
+      },
+      {
+        "type": "deviation",
+        "vessels": [
+          "T-0036"
+        ],
+        "score": 100,
+        "reasons": [
+          "학습된 정상 항로 대비 7.9NM 편차",
+          "차선 폭의 19.8배",
+          "70분 지속"
+        ]
+      },
+      {
+        "type": "loitering",
+        "vessels": [
+          "C-0008"
+        ],
+        "score": 85,
+        "reasons": [
+          "반경 2.5NM 안에서 7시간 5분 저속 선회",
+          "항만·정박지 밖"
+        ]
+      },
+      {
+        "type": "static_mismatch",
+        "vessels": [
+          "C-0053"
+        ],
+        "score": 50,
+        "reasons": [
+          "화물선으로 신고했으나 길이 22m"
+        ]
+      }
+    ],
+    "elapsed_sec": 11.0,
+    "db_events_loaded": 613,
+    "measured_at": "2026-11-24T10:30:59+00:00"
   }
 }

@@ -45,3 +45,10 @@ coverage:
   min_vessels: 3
   good_max_gap_rate: 0.05      # 공백 비율 5% 이하
   good_max_median_interval_sec: 360
+
+anchorage:
+  # 여러 선박이 멈춰 있던 칸 = 항만·정박지 (접선·배회 탐지에서 제외)
+  cell_deg: 0.02     # 약 1.2NM
+  stop_sog_kn: 0.5
+  min_vessels: 3     # 서로 다른 선박 3척 이상이 멈춘 적 있는 칸
+  dilate_cells: 1    # 주변 1칸까지 확장

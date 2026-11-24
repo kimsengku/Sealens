@@ -1,7 +1,55 @@
-# 탐지 임계값 (Phase 4에서 채움). 하드코딩 금지 — 코드에서는 이 파일만 읽는다.
-dark_activity: {}
-rendezvous:
-  max_distance_m: 500   # 개요서 2.1 예시값
-deviation: {}
-loitering: {}
-static_mismatch: {}
+# 이상행위 탐지 임계값. 코드에 숫자를 직접 쓰지 않고 이 파일만 읽는다.
+# 선종 접두어: F 어선, G 예인·작업선, Y 요트·레저, P 여객선, C 화물선, T 유조선, X 기타·미상
+
+dark_activity:            # 1. AIS 신호 의도적 소실
+  min_gap_min: 30         # 이 시간 이상 신호가 없으면 소실 후보
+  max_gap_hours: 24       # 이보다 길면 해역을 떠났다가 돌아온 것으로 보고 제외
+  min_sog_before_kn: 1.0  # 소실 직전에 움직이고 있었어야 함 (정박 중 송신 주기 저하 제외)
+  edge_buffer_nm: 3.0     # 감시 해역 가장자리 근처에서 사라지고 나타나면 해역 출입으로 보고 제외
+  decel_window_min: 30    # 소실 직전 감속을 보는 구간
+  decel_drop_kn: 5.0      # 이 이상 감속하면 '소실 직전 급감속'
+  pred_error_flag_nm: 3.0 # 재수신 위치가 예측 위치와 이만큼 다르면 가점
+  exclude_groups: [Y]     # 요트·레저 제외
+  score: {base: 35, good_coverage: 25, poor_coverage: -15, decel: 15, pred_error: 15, long_gap_per_hour: 5, long_gap_max: 10}
+
+rendezvous:               # 2. 선박 간 해상 접선 (환적 의심)
+  max_distance_m: 500     # 개요서 2.1 예시값
+  max_sog_kn: 3.0         # 두 선박 모두 저속
+  min_duration_min: 30    # 이 시간 이상 지속
+  bin_min: 5              # 시간 구간 (선박별 구간 내 마지막 위치 사용)
+  max_gap_bins: 1         # 근접 구간 사이 1구간까지 끊겨도 같은 접선으로 봄
+  exclude_groups: [G, Y]  # 예인·작업선(도선·급유 등 정상 접촉), 요트·레저 제외
+  score: {base: 50, per_10min_over: 5, duration_max: 25, mixed_type: 15, fishing_with_cargo: 10}
+
+deviation:                # 3. 정상 항로 이탈
+  target_groups: [C, T]   # 항로 표본이 충분한 화물·유조선만 (DECISIONS.md)
+  min_sog_kn: 3.0
+  min_deviation_nm: 2.0   # 같은 방향 차선 중심선까지 거리 (v1 1.0 → 오탐 과다, TROUBLESHOOTING 6)
+  min_width_ratio: 3.0    # 차선 폭의 3배 이상 벗어남 (v1 2.0)
+  max_route_distance_nm: 8.0  # 이보다 멀면 '항로가 없는 해역'으로 보고 판정하지 않음
+  min_duration_min: 20    # (v1 15)
+  max_point_gap_min: 20   # 이보다 긴 공백이 끼면 다른 구간으로 분리
+  exclude_anchorage: true # 항만·정박지 출입 구간은 차선을 벗어나는 게 정상
+  score: {base: 35, per_nm: 6, deviation_max: 30, per_10min: 3, duration_max: 20}
+
+loitering:                # 4. 장시간 배회
+  target_groups: [C, T, P, F, X]
+  resample_min: 5
+  window_min: 120         # 이 시간 동안
+  max_extent_nm: 3.0      # 이 범위(가로·세로) 안에 머물면서
+  min_path_nm: 4.0        # 이 이상 움직임 (멈춰 있는 정박과 구분)
+  min_median_sog_kn: 0.5
+  max_median_sog_kn: 5.0
+  score: {base: 40, per_30min_over: 5, duration_max: 30, fishing: -15, path_per_nm: 1, path_max: 15}
+
+static_mismatch:          # 5. 정적정보 불일치
+  min_points: 30
+  large_ship_groups: [C, T]
+  large_ship_min_length_m: 30     # 화물·유조선인데 이보다 짧게 신고
+  fishing_like_sog_kn: [1.0, 5.0] # 저속 선회 = 조업 같은 움직임
+  fishing_like_turn_deg: 30       # 10분 사이 침로 변화
+  fishing_like_min_ratio: 0.3     # 움직인 시간 중 조업 같은 비율
+  max_sog_by_group: {F: 20.0, G: 20.0}  # 신고 선종에 비해 지나치게 빠름 (중앙값 기준)
+  score: {base: 30, per_reason: 20, max: 90}
+
+rendezvous_zone_note: "항만·정박지는 ml/artifacts/anchorages_noaa.json (데이터에서 자동 추출)"

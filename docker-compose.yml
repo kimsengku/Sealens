@@ -16,7 +16,9 @@ services:
       retries: 20
 
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       SEALENS_DATABASE_URL: postgresql+psycopg://sealens:sealens@db:5432/sealens
     ports: ["8000:8000"]

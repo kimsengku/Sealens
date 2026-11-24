@@ -15,7 +15,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
-from sklearn.cluster import HDBSCAN
 
 from ml.geo import LocalFrame, angle_diff, point_to_polyline
 
@@ -95,6 +94,8 @@ def centerline(x: np.ndarray, y: np.ndarray, cog: np.ndarray, cfg: dict) -> np.n
 
 
 def fit_routes(points: pd.DataFrame, frame: LocalFrame, cfg: dict) -> tuple[list[Route], dict]:
+    from sklearn.cluster import HDBSCAN  # 학습 시에만 필요 (탐지 런타임은 sklearn 없이 동작)
+
     routes: list[Route] = []
     stats: dict = {}
     for group in route_groups(cfg):
