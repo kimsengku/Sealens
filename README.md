@@ -11,7 +11,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 4: 이상행위 탐지 규칙 5종
 - [x] Phase 5: AI 모델 + 합성 이상 데이터 + 평가 (F1 0.882)
 - [x] Phase 6: 위험도·SHAP·자동 요약
-- [ ] Phase 7: 실시간 재생(replay) + WebSocket
+- [x] Phase 7: 실시간 재생(replay) + WebSocket
+- [ ] Phase 8: 웹 관제 대시보드
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -88,6 +89,20 @@ API (http://localhost:8000/docs)
 | `GET /alerts/{id}` | 상세: 항적·예측 위치·학습 항로·시계열·SHAP·요약·타임라인·선박 정보 |
 | `PATCH /alerts/{id}` `{"status": "tracking"}` | 상태 변경 (new·ack·false_positive·tracking·shared) |
 | `GET /stats/summary` | KPI·유형별 건수·시간대별 이벤트·모델 F1 |
+
+## 실시간 재생 (Phase 7)
+과거 AIS를 시간순으로 재생해 '실시간'을 재현한다 (유료 실시간 피드 미사용).
+```
+curl -X POST localhost:8000/replay/start -H "Content-Type: application/json" -d "{\"speed\": 8}"
+```
+| 경로 | 설명 |
+|---|---|
+| `POST /replay/start` `{"speed": 8, "start_ts": "2023-01-07T00:00:00Z"}` | 재생 시작 (기존 실시간 경보 초기화) |
+| `POST /replay/stop` · `POST /replay/speed` · `GET /replay/status` | 정지·배속 변경·상태 |
+| `WS /ws` | snapshot(접속 직후) · positions(1초마다 변경 선박) · alert(새 경보) · status · ping/pong |
+| `GET /alerts?source=live` | 재생 중 발생한 경보 |
+
+측정: `.venv\Scripts\python -m backend.app.replay --speed 8 --hours 6` (엔진 벤치마크), `.venv\Scripts\python -m backend.app.live.ws_check` (WebSocket 지연, 서버 실행 중)
 
 ## 폴더
 ```

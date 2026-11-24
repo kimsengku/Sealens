@@ -1321,5 +1321,100 @@
     },
     "elapsed_sec": 78.0,
     "measured_at": "2026-11-24T11:22:36+00:00"
+  },
+  "phase7_replay_bench": {
+    "speed": 8.0,
+    "sim_hours": 6.0,
+    "device": "cpu",
+    "start_ts": "2023-01-07 00:00:00+00:00",
+    "messages": 77753,
+    "ticks": 2700,
+    "messages_per_tick_mean": 28.8,
+    "ingest_msgs_per_sec": 7498,
+    "required_msgs_per_sec_at_speed": 28.8,
+    "detect_runs": 36,
+    "detect_sec_mean": 0.758,
+    "detect_sec_p95": 0.857,
+    "scored_events": 101,
+    "score_ms_mean": 66.4,
+    "score_ms_p95": 90.3,
+    "alerts": 14,
+    "alert_types": {
+      "dark": 8,
+      "static_mismatch": 6
+    },
+    "alert_lag_sim_min_median": 0.2,
+    "tick_work_ms_median": 3.77,
+    "tick_work_ms_p95_without_detect": 5.49,
+    "max_speed_estimate": 468.1,
+    "run_sec": 46.1,
+    "load_sec": 5.1,
+    "measured_at": "2026-11-24T11:33:33+00:00"
+  },
+  "phase7_ws_e2e": {
+    "speed": 8.0,
+    "seconds": 180.0,
+    "clock_offset_ms": -956.1,
+    "offset_rtt_ms": 2.8,
+    "start_request_to_ready_sec": 3.66,
+    "start_status": {
+      "clock": "2023-01-07T00:00:00+00:00",
+      "tracked_vessels": 693
+    },
+    "message_types": {
+      "snapshot": 1,
+      "positions": 195,
+      "pong": 179,
+      "alert": 4,
+      "status": 3
+    },
+    "positions_msgs_per_sec": 1.08,
+    "vessels_per_positions_msg_mean": 29.5,
+    "ws_rtt_ms_median": 2.1,
+    "ws_rtt_ms_p95": 3.58,
+    "ws_rtt_ms_max": 42.39,
+    "ws_one_way_ms_median_est": 1.05,
+    "ping_count": 179,
+    "note": "지연 = 클라이언트 시계 기준 WebSocket 왕복(ping→pong)/2. 서버(Docker VM)와 클라이언트 시계는 측정 중 수백 ms 이상 어긋나 sent_at 비교는 사용하지 않음",
+    "alerts_received": 4,
+    "alert_examples": [
+      [
+        "AIS 신호 소실",
+        [
+          "P-0077"
+        ],
+        97
+      ],
+      [
+        "정적정보 불일치",
+        [
+          "G-0038"
+        ],
+        50
+      ],
+      [
+        "정적정보 불일치",
+        [
+          "T-0005"
+        ],
+        50
+      ],
+      [
+        "정적정보 불일치",
+        [
+          "T-0006"
+        ],
+        50
+      ]
+    ],
+    "server_status_end": {
+      "clock": "2023-01-07T00:26:00+00:00",
+      "active_vessels": 632,
+      "messages": 91532,
+      "alerts": 4,
+      "detect_runs": 3,
+      "last_detect_sec": 0.607
+    },
+    "measured_at": "2026-11-24T11:47:03+00:00"
   }
 }

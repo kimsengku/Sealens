@@ -114,21 +114,11 @@ def load_db(events: pd.DataFrame, alerts: list[dict], tracks: pd.DataFrame, stat
     with psycopg.connect(DSN) as conn, conn.cursor() as cur:
         for f in ("03_events.sql", "04_alerts.sql"):
             cur.execute((ROOT / "db" / "init" / f).read_text(encoding="utf-8"))
-        cur.execute("DELETE FROM alerts WHERE event_id IN (SELECT id FROM events WHERE source = 'noaa')")
-        cur.execute("DELETE FROM events WHERE source = 'noaa'")
+        from ..live.store import clear_source, insert_event_alert
+        clear_source(cur, "noaa")
         n = 0
         for ev, a in zip(events.to_dict("records"), alerts):
-            cur.execute(
-                """INSERT INTO events (type, masked_ids, vessel_ids, start_ts, end_ts, geom, score, reasons, details, source)
-                   VALUES (%s, %s, %s, %s, %s, ST_GeogFromText(%s), %s, %s, %s, 'noaa') RETURNING id""",
-                (ev["type"], list(ev["vessels"]), [], ev["start_ts"], ev["end_ts"], f"SRID=4326;POINT({ev['lon']} {ev['lat']})",
-                 int(ev["score"]), list(ev["reasons"]), js(ev["details"])))
-            eid = cur.fetchone()[0]
-            cur.execute(
-                """INSERT INTO alerts (event_id, risk, level, alert, probability, method, shap, summary, details, source, created_at)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'noaa', %s)""",
-                (eid, a["risk"], a["level"], a["alert"], a["probability"], a["method"], js(a["shap"]), a["summary"],
-                 js(a["details"]), ev["end_ts"] + pd.Timedelta(minutes=1)))
+            insert_event_alert(cur, ev, a, "noaa")
             n += 1
         kpi = {
             "monitored_vessels": {"value": int(tracks.loc[tracks["ts"].dt.normalize() == last_day, "masked_id"].nunique()),

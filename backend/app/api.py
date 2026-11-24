@@ -25,6 +25,7 @@ WHERE a.risk >= :min_risk
   AND (CAST(:type AS TEXT) IS NULL OR e.type = CAST(:type AS TEXT))
   AND (CAST(:status AS TEXT) IS NULL OR a.status = CAST(:status AS TEXT))
   AND (CAST(:alert_only AS BOOLEAN) = false OR a.alert)
+  AND (CAST(:source AS TEXT) IS NULL OR a.source = CAST(:source AS TEXT))
 ORDER BY a.risk DESC, e.end_ts DESC
 LIMIT :limit
 """
@@ -40,10 +41,11 @@ def _row(r) -> dict:
 
 @router.get("/alerts")
 def list_alerts(limit: int = Query(50, ge=1, le=500), min_risk: int = Query(0, ge=0, le=100),
-                type: str | None = None, status: STATUS | None = None, alert_only: bool = False) -> list[dict]:
+                type: str | None = None, status: STATUS | None = None, alert_only: bool = False,
+                source: Literal["noaa", "live"] | None = None) -> list[dict]:
     with engine.connect() as c:
         rows = c.execute(text(LIST_SQL), {"limit": limit, "min_risk": min_risk, "type": type, "status": status,
-                                          "alert_only": alert_only}).fetchall()
+                                          "alert_only": alert_only, "source": source}).fetchall()
     return [_row(r) for r in rows]
 
 

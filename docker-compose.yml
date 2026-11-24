@@ -21,6 +21,9 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       SEALENS_DATABASE_URL: postgresql+psycopg://sealens:sealens@db:5432/sealens
+      SEALENS_PG_DSN: postgresql://sealens:sealens@db:5432/sealens
+    volumes:
+      - ./data/processed:/srv/data/processed:ro   # 재생용 항적 (git 제외, python -m ml.data.ingest 로 생성)
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }

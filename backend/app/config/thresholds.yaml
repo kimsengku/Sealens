@@ -63,3 +63,12 @@ risk:                     # 위험도 등급 (0~100)
   night_hours: [19, 6]    # 19시~06시 야간
   nearby_slow: {radius_nm: 3.0, max_sog_kn: 3.0}   # 소실 구간 인근 저속 선박
   history_note_days: 7    # 데이터 기간 (최근 N일 이력)
+
+live:                     # 실시간 재생(replay) — 과거 데이터를 시간순으로 흘려 '실시간'을 재현
+  default_speed: 8        # 배속 (목업 상세 화면 ×8)
+  start_ts: "2023-01-07T00:00:00Z"   # 재생 시작 시각 (시험 기간, 학습에 쓰지 않은 날짜)
+  tick_sec: 1.0           # 실제 1초마다 위치 전송
+  buffer_hours: 6         # 탐지용 최근 항적 보관 길이 (시작 전 6시간은 미리 채움)
+  detect_every_min: 10    # 시뮬레이션 시간 10분마다 탐지
+  rescore_risk_delta: 10  # 이미 낸 경보는 위험도가 이만큼 오를 때만 갱신
+  min_alert_risk: 50      # 이 이상(주의 이상)만 화면·DB로 보냄

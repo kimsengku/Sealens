@@ -66,3 +66,13 @@
 - (문제) `/alerts` 호출 시 500 오류 "could not determine data type of parameter $2"
 - (원인) `(:type IS NULL OR e.type = :type)`에서 값이 NULL이면 PostgreSQL이 매개변수 자료형을 알 수 없음
 - (해결) `CAST(:type AS TEXT)`처럼 자료형을 명시
+
+### 13. 컨테이너에서 SHAP 설치 실패 (Phase 7)
+- (문제) Docker 이미지 빌드 중 "No matching distribution found for shap==0.54.1"
+- (원인) SHAP 0.52 이후는 Python 3.12 이상만 지원하는데 컨테이너는 Python 3.11
+- (해결) 백엔드 기본 이미지를 `python:3.12-slim`으로 변경 (DECISIONS.md)
+
+### 14. WebSocket 지연이 1.8초·음수로 측정됨 (Phase 7)
+- (문제) 서버가 보낸 시각(sent_at)과 받은 시각 차이로 잰 지연이 중앙값 1,812ms, 시계 보정 후에는 -848ms
+- (원인) 서버는 Docker Desktop 가상머신 시계, 클라이언트는 Windows 시계라 약 2.7초 차이가 있고, 측정하는 3분 동안에도 차이가 계속 변함
+- (해결) 클라이언트가 1초마다 WebSocket으로 ping을 보내고 서버가 같은 통로로 pong을 돌려주게 해 클라이언트 시계 하나로 왕복 시간을 측정 → 중앙값 2.1ms
