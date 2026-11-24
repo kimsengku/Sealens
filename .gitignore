@@ -1,0 +1,19 @@
+# 원본 데이터 (용량·라이선스) — 샘플은 data/sample/ 에만
+data/raw/*
+!data/raw/.gitkeep
+
+# 모델 산출물
+*.pt
+*.pth
+*.joblib
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+.venv/
+
+# 비밀 정보
+.env
