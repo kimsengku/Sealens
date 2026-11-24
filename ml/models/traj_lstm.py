@@ -134,3 +134,53 @@ def dead_reckoning(last: np.ndarray, steps: int, step_min: float = 3.0) -> np.nd
 def ade_fde(pred: np.ndarray, true: np.ndarray) -> tuple[float, float]:
     err = np.linalg.norm(pred - true, axis=-1)
     return float(err.mean()), float(err[:, -1].mean())
+
+
+class Predictor:
+    """저장된 LSTM으로 '마지막 보고 이후 N분 뒤 위치'를 예측한다 (신호 소실 재수신 위치 비교용)."""
+
+    def __init__(self, path=None, device: str = "cpu"):
+        from pathlib import Path
+        path = Path(path) if path else Path(__file__).resolve().parents[1] / "artifacts" / "models" / "traj_lstm.pt"
+        ck = torch.load(path, map_location=device, weights_only=False)
+        c = ck["cfg"]
+        self.in_steps = c["in_steps"]
+        self.step_min = float(ck.get("step_min", 3.0))
+        self.model = TrajLSTM(c["hidden"], c["layers"], c["out_steps"], self.step_min)
+        self.model.load_state_dict(ck["state"])
+        self.model.eval().to(device)
+        self.device = device
+
+    def predict_position(self, before: pd.DataFrame, minutes: float):
+        """before: 같은 선박의 소실 직전 항적(ts, lat, lon, sog, cog). 부족하면 None."""
+        step = pd.Timedelta(minutes=self.step_min)
+        b = before.sort_values("ts")
+        b = b[b["ts"] >= b["ts"].iloc[-1] - step * (self.in_steps + 2)]
+        g = b.assign(bin=b["ts"].dt.floor(step)).drop_duplicates("bin", keep="last").set_index("bin")
+        grid = pd.date_range(g.index.min(), g.index.max(), freq=step)
+        if len(grid) < self.in_steps + 1:
+            return None
+        g = g.reindex(grid)
+        lat = g["lat"].interpolate(limit_area="inside").to_numpy()
+        lon = g["lon"].interpolate(limit_area="inside").to_numpy()
+        sog = g["sog"].astype(float).interpolate(limit_area="inside").to_numpy()
+        cog = g["cog"].astype(float).ffill().to_numpy()
+        if np.isnan(lat).any():
+            return None
+        lat0, lon0 = lat[-1], lon[-1]
+        k = 60 * np.cos(np.radians(lat0))
+        x, y = (lon - lon0) * k, (lat - lat0) * 60
+        h = self.step_min / 60
+        ve, vn = np.diff(x, prepend=np.nan) / h, np.diff(y, prepend=np.nan) / h
+        move = (np.degrees(np.arctan2(ve, vn)) + 360) % 360
+        cog = np.where(np.isnan(cog), move, cog)
+        feat = np.column_stack([ve / 20, vn / 20, np.nan_to_num(sog) / 20,
+                                np.sin(np.radians(cog)), np.cos(np.radians(cog))]).astype(np.float32)[-self.in_steps:]
+        if not np.isfinite(feat).all():
+            return None
+        steps = max(1, int(np.ceil(minutes / self.step_min)))
+        with torch.no_grad():
+            d = self.model(torch.from_numpy(feat[None]).to(self.device), steps).cpu().numpy()[0, -1]
+        # 격자 마지막 칸 이후 실제 경과 시간만큼 비례 보정
+        frac = minutes / (steps * self.step_min)
+        return float(lat0 + d[1] * frac / 60), float(lon0 + d[0] * frac / k)

@@ -9,6 +9,7 @@ dark_activity:            # 1. AIS 신호 의도적 소실
   decel_window_min: 30    # 소실 직전 감속을 보는 구간
   decel_drop_kn: 5.0      # 이 이상 감속하면 '소실 직전 급감속'
   pred_error_flag_nm: 3.0 # 재수신 위치가 예측 위치와 이만큼 다르면 가점
+  predictor: dead_reckoning  # 판정용 예측: dead_reckoning | lstm (실제 소실 131건에서 등속이 60% 더 가까움, DECISIONS.md)
   exclude_groups: [Y]     # 요트·레저 제외
   score: {base: 35, good_coverage: 25, poor_coverage: -15, decel: 15, pred_error: 15, long_gap_per_hour: 5, long_gap_max: 10}
 
@@ -53,3 +54,12 @@ static_mismatch:          # 5. 정적정보 불일치
   score: {base: 30, per_reason: 20, max: 90}
 
 rendezvous_zone_note: "항만·정박지는 ml/artifacts/anchorages_noaa.json (데이터에서 자동 추출)"
+
+risk:                     # 위험도 등급 (0~100)
+  levels: {very_high: 85, high: 70, caution: 50}   # 미만은 '낮음'
+  window_min: 120         # 이벤트 평가 윈도우 (Phase 5 모델과 동일)
+  window_after_end_min: 30  # 이벤트 종료 후 30분까지 포함 (재수신 직후 포함)
+  utc_offset_hours: -8    # 해역 현지 시각 (NOAA LA: -8, 부산: +9) → 야간 판단
+  night_hours: [19, 6]    # 19시~06시 야간
+  nearby_slow: {radius_nm: 3.0, max_sog_kn: 3.0}   # 소실 구간 인근 저속 선박
+  history_note_days: 7    # 데이터 기간 (최근 N일 이력)

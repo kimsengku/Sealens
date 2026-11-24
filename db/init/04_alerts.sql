@@ -1,0 +1,16 @@
+-- Phase 6: 경보(위험도·SHAP·요약·상세) 확장과 KPI (여러 번 실행해도 안전)
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS level TEXT;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS alert BOOLEAN DEFAULT false;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS probability REAL;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS method TEXT;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS details JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS source TEXT;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT now();
+CREATE INDEX IF NOT EXISTS alerts_risk ON alerts (risk DESC);
+CREATE INDEX IF NOT EXISTS alerts_event ON alerts (event_id);
+
+CREATE TABLE IF NOT EXISTS kpi (
+    key         TEXT PRIMARY KEY,
+    value       JSONB NOT NULL,
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

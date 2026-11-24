@@ -283,7 +283,7 @@ def main() -> None:
 
     # ---- 저장 ----
     MODELS.mkdir(parents=True, exist_ok=True)
-    torch.save({"state": lstm.state_dict(), "cfg": lc}, MODELS / "traj_lstm.pt")
+    torch.save({"state": lstm.state_dict(), "cfg": lc, "step_min": st}, MODELS / "traj_lstm.pt")
     torch.save({"state": tae.state_dict(), "cfg": tc, "n_feat": W_tr.X.shape[2], "seq_len": W_tr.X.shape[1]}, MODELS / "tae.pt")
     joblib.dump(iforest, MODELS / "iforest.joblib")
     joblib.dump({"model": gbm, "columns": sup_cols}, MODELS / "hybrid_gbm.joblib")

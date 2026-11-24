@@ -45,7 +45,21 @@ def detect(tracks: pd.DataFrame, ctx: Context, th: dict) -> list[Event]:
     sog = np.nan_to_num(b["sog"].to_numpy(dtype=float))
     hours = gap_min.iloc[idx].to_numpy() / 60
     p_lat, p_lon = dead_reckon(b["lat"].to_numpy(), b["lon"].to_numpy(), sog, np.nan_to_num(cog), hours)
-    pred_err = haversine_nm(p_lat, p_lon, a_lat, a_lon)
+    dr_err = haversine_nm(p_lat, p_lon, a_lat, a_lon)
+    # LSTM 예측은 항상 함께 계산해 상세 화면에 보여주고, 판정에 쓸 예측은 설정으로 고른다
+    # (실제 소실 131건에서 등속 예측이 재수신 위치에 더 가까웠음 → 기본값 dead_reckoning, DECISIONS.md)
+    l_lat, l_lon = np.full(len(idx), np.nan), np.full(len(idx), np.nan)
+    if ctx.predictor is not None:
+        for k, i in enumerate(idx):
+            vid = df["masked_id"].iat[i]
+            hist = df.iloc[max(0, i - 80):i + 1]
+            pos = ctx.predictor.predict_position(hist[hist["masked_id"] == vid], float(hours[k] * 60))
+            if pos is not None:
+                l_lat[k], l_lon[k] = pos
+    lstm_err = haversine_nm(l_lat, l_lon, a_lat, a_lon)
+    use_lstm = (th.get("predictor", "dead_reckoning") == "lstm") & ~np.isnan(l_lat)
+    method = np.where(use_lstm, "lstm", "dead_reckoning")
+    pred_err = np.where(use_lstm, lstm_err, dr_err)
     moved = haversine_nm(b["lat"].to_numpy(), b["lon"].to_numpy(), a_lat, a_lon)
     decel = max_sog_before.iloc[idx].to_numpy() - sog
     cov = ctx.coverage_status(b["lat"].to_numpy(), b["lon"].to_numpy())
@@ -76,7 +90,13 @@ def detect(tracks: pd.DataFrame, ctx: Context, th: dict) -> list[Event]:
             score=clamp_score(score), reasons=reasons,
             details={"gap_min": round(gm, 1), "coverage": str(cov[k]), "sog_before": round(float(sog[k]), 1),
                      "max_sog_before": round(float(max_sog_before.iloc[idx[k]]), 1),
-                     "pred_error_nm": round(float(pred_err[k]), 2), "moved_nm": round(float(moved[k]), 2),
+                     "pred_error_nm": round(float(pred_err[k]), 2), "pred_method": str(method[k]),
+                     "pred_error_dr_nm": round(float(dr_err[k]), 2), "moved_nm": round(float(moved[k]), 2),
                      "reappear_lat": float(a_lat[k]), "reappear_lon": float(a_lon[k]),
-                     "pred_lat": float(p_lat[k]), "pred_lon": float(p_lon[k])}))
+                     "pred_lat": float(l_lat[k] if use_lstm[k] else p_lat[k]),
+                     "pred_lon": float(l_lon[k] if use_lstm[k] else p_lon[k]),
+                     "dr_lat": float(p_lat[k]), "dr_lon": float(p_lon[k]),
+                     "lstm_lat": None if np.isnan(l_lat[k]) else float(l_lat[k]),
+                     "lstm_lon": None if np.isnan(l_lon[k]) else float(l_lon[k]),
+                     "pred_error_lstm_nm": None if np.isnan(lstm_err[k]) else round(float(lstm_err[k]), 2)}))
     return events

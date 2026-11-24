@@ -8,3 +8,4 @@ matplotlib==3.10.0
 psycopg[binary]==3.2.3
 torch==2.6.0  # CUDA: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 joblib
+shap==0.54.1  # 0.46은 Windows·Python 3.13에서 빌드 실패

@@ -21,6 +21,7 @@ class Context:
     route_model: Any = None      # ml.routes.RouteModel
     coverage: Any = None         # ml.coverage.CoverageMap
     anchorage: Any = None        # ml.anchorage.AnchorageMap
+    predictor: Any = None        # ml.models.traj_lstm.Predictor (없으면 등속 예측)
 
     def in_anchorage(self, lat, lon) -> np.ndarray:
         if self.anchorage is None:
@@ -40,7 +41,7 @@ class Context:
                                   (lon - b["lon_min"]) * k, (b["lon_max"] - lon) * k])
 
     @classmethod
-    def load_default(cls, root: Path | None = None, source: str = "noaa") -> "Context":
+    def load_default(cls, root: Path | None = None, source: str = "noaa", with_predictor: bool = True) -> "Context":
         """ml/artifacts의 학습 결과를 읽는다 (저장소 루트가 import 경로에 있어야 함)."""
         import yaml
 
@@ -51,10 +52,19 @@ class Context:
         root = root or Path(__file__).resolve().parents[3]
         cfg = yaml.safe_load((root / "ml" / "config.yaml").read_text(encoding="utf-8"))
         art = root / "ml" / "artifacts"
+        predictor = None
+        model_path = art / "models" / "traj_lstm.pt"
+        if with_predictor and model_path.exists():
+            try:
+                from ml.models.traj_lstm import Predictor
+                predictor = Predictor(model_path)
+            except ImportError:  # torch 미설치 환경 → 등속 예측
+                predictor = None
         return cls(bbox=cfg[source]["bbox"],
                    route_model=load_model(art / f"routes_{source}.geojson"),
                    coverage=CoverageMap.load(art / f"coverage_{source}.geojson"),
-                   anchorage=AnchorageMap.load(art / f"anchorages_{source}.json"))
+                   anchorage=AnchorageMap.load(art / f"anchorages_{source}.json"),
+                   predictor=predictor)
 
 
 @dataclass

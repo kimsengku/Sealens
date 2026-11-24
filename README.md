@@ -10,7 +10,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 3: 정상 항로 학습 + 수신 커버리지 맵
 - [x] Phase 4: 이상행위 탐지 규칙 5종
 - [x] Phase 5: AI 모델 + 합성 이상 데이터 + 평가 (F1 0.882)
-- [ ] Phase 6: 위험도·SHAP·자동 요약
+- [x] Phase 6: 위험도·SHAP·자동 요약
+- [ ] Phase 7: 실시간 재생(replay) + WebSocket
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -74,6 +75,19 @@ GPU(CUDA) 사용 시 PyTorch는 별도 설치: `.venv\Scripts\python -m pip inst
 ```
 - 모델: `ml/models/` (LSTM 항적 예측, Transformer AE), 합성 이상: `ml/synth.py`, 윈도우 특징: `ml/features.py`
 - 저장: `ml/artifacts/models/` (`*.pt`, `*.joblib`은 git 제외 — 위 명령으로 다시 생성)
+
+## 위험도·SHAP·자동 요약 (Phase 6)
+```
+.venv\Scripts\python -m backend.app.scoring.batch   # 이벤트 → 위험도·SHAP·요약 → PostGIS alerts (약 80초, GPU)
+```
+API (http://localhost:8000/docs)
+
+| 경로 | 설명 |
+|---|---|
+| `GET /alerts?limit&min_risk&type&status&alert_only` | 위험도순 경보 목록 |
+| `GET /alerts/{id}` | 상세: 항적·예측 위치·학습 항로·시계열·SHAP·요약·타임라인·선박 정보 |
+| `PATCH /alerts/{id}` `{"status": "tracking"}` | 상태 변경 (new·ack·false_positive·tracking·shared) |
+| `GET /stats/summary` | KPI·유형별 건수·시간대별 이벤트·모델 F1 |
 
 ## 폴더
 ```

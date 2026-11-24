@@ -1077,5 +1077,249 @@
     "dr_ade_nm": 0.4562,
     "dr_fde_nm": 0.9149,
     "measured_at": "2026-11-24T11:12:22+00:00"
+  },
+  "phase6_risk": {
+    "events": 491,
+    "alerts": 29,
+    "levels": {
+      "low": 429,
+      "very_high": 29,
+      "caution": 22,
+      "high": 11
+    },
+    "per_type": {
+      "dark": {
+        "events": 131,
+        "risk_median": 17.0,
+        "alerts": 19,
+        "levels": {
+          "low": 93,
+          "very_high": 19,
+          "caution": 12,
+          "high": 7
+        },
+        "rule_score_median": 60.0
+      },
+      "deviation": {
+        "events": 184,
+        "risk_median": 0.0,
+        "alerts": 2,
+        "levels": {
+          "low": 179,
+          "caution": 3,
+          "very_high": 2
+        },
+        "rule_score_median": 77.0
+      },
+      "loitering": {
+        "events": 167,
+        "risk_median": 0.0,
+        "alerts": 7,
+        "levels": {
+          "low": 155,
+          "very_high": 7,
+          "high": 3,
+          "caution": 2
+        },
+        "rule_score_median": 48.0
+      },
+      "rendezvous": {
+        "events": 5,
+        "risk_median": 62.0,
+        "alerts": 1,
+        "levels": {
+          "low": 2,
+          "caution": 1,
+          "very_high": 1,
+          "high": 1
+        },
+        "rule_score_median": 75.0
+      },
+      "static_mismatch": {
+        "events": 4,
+        "risk_median": 50.0,
+        "alerts": 0,
+        "levels": {
+          "caution": 4
+        },
+        "rule_score_median": 50.0
+      }
+    },
+    "dark_prediction": {
+      "lstm_available": 104,
+      "lstm_error_median_nm": 1.48,
+      "dr_error_median_nm": 0.78,
+      "dr_closer_ratio": 0.5865,
+      "used": "dead_reckoning"
+    },
+    "rule_vs_risk_corr": -0.0421,
+    "score_ms_per_event": 81.8,
+    "examples": [
+      {
+        "type": "dark",
+        "vessels": [
+          "P-0002"
+        ],
+        "risk": 100,
+        "level": "very_high",
+        "summary": "P-0002는 수신 상태를 판단하기 어려운 해역에서 16→0kn 감속 직후 52분간 AIS가 끊겼고, 재수신 위치가 등속 예측 위치와 8.0NM 달랐습니다. 의도적 신호 차단 가능성이 있습니다. 공백 구간 인근에 저속 선박 P-0072가 확인되어 해상 접선 가능성도 함께 검토가 필요합니다. 같은 선박의 최근 7일 같은 유형 이력이 13회 더 있습니다. AI 판단의 주요 근거는 신호 소실 규칙 점수(65점), Isolation Forest 이상도(99%)입니다. 종합 위험도 100점(매우 높음).",
+        "shap": [
+          [
+            "신호 소실 규칙 점수",
+            "65점",
+            3.1999
+          ],
+          [
+            "Isolation Forest 이상도",
+            "99%",
+            1.6142
+          ],
+          [
+            "위치 급변 속도",
+            "15.8kn",
+            1.4204
+          ],
+          [
+            "최장 신호 공백",
+            "51.0분",
+            1.2575
+          ],
+          [
+            "평균 속력",
+            "1.7kn",
+            1.2243
+          ]
+        ]
+      },
+      {
+        "type": "loitering",
+        "vessels": [
+          "X-0015"
+        ],
+        "risk": 99,
+        "level": "very_high",
+        "summary": "X-0015가 항만·정박지 밖 약 1.4NM 반경 안에서 3시간 24분 동안 저속(중앙값 0.8kn)으로 선회했습니다. AI 판단의 주요 근거는 위치 급변 속도(28.1kn), 급가속·급감속(19.6kn)입니다. 종합 위험도 99점(매우 높음).",
+        "shap": [
+          [
+            "위치 급변 속도",
+            "28.1kn",
+            3.0851
+          ],
+          [
+            "급가속·급감속",
+            "19.6kn",
+            2.9319
+          ],
+          [
+            "배회 규칙 점수",
+            "60점",
+            1.6289
+          ],
+          [
+            "딥러닝 재구성 오차(TAE)",
+            "99%",
+            0.8928
+          ],
+          [
+            "평균 침로 변화",
+            "24.7°",
+            0.7012
+          ]
+        ]
+      },
+      {
+        "type": "deviation",
+        "vessels": [
+          "C-0060"
+        ],
+        "risk": 91,
+        "level": "very_high",
+        "summary": "C-0060이 학습된 정상 항로 대비 최대 2.8NM(차선 폭의 6.3배) 벗어난 상태로 36분간 운항했습니다. 야간 시간대에 발생했습니다. 같은 선박의 최근 7일 같은 유형 이력이 6회 더 있습니다. AI 판단의 주요 근거는 신호 소실 규칙 점수(75점), Isolation Forest 이상도(96%)입니다. 종합 위험도 91점(매우 높음).",
+        "shap": [
+          [
+            "신호 소실 규칙 점수",
+            "75점",
+            1.8043
+          ],
+          [
+            "Isolation Forest 이상도",
+            "96%",
+            1.3998
+          ],
+          [
+            "딥러닝 재구성 오차(TAE)",
+            "55%",
+            0.9364
+          ],
+          [
+            "최대 항로 편차",
+            "2.8NM",
+            0.9065
+          ],
+          [
+            "평균 침로 변화",
+            "8.2°",
+            0.8353
+          ]
+        ]
+      },
+      {
+        "type": "rendezvous",
+        "vessels": [
+          "T-0008",
+          "T-0018"
+        ],
+        "risk": 85,
+        "level": "very_high",
+        "summary": "T-0008과 T-0018이 항만·정박지 밖 해상에서 최소 44m까지 접근해 225분간 저속(평균 1.6·1.6kn)으로 머물렀습니다. AI 판단의 주요 근거는 접선 규칙 점수(75점), 최대 침로 변화(7.0°)입니다. 종합 위험도 85점(매우 높음).",
+        "shap": [
+          [
+            "접선 규칙 점수",
+            "75점",
+            3.7329
+          ],
+          [
+            "최대 침로 변화",
+            "7.0°",
+            1.2934
+          ],
+          [
+            "평균 침로 변화",
+            "2.2°",
+            1.0876
+          ],
+          [
+            "딥러닝 재구성 오차(TAE)",
+            "37%",
+            0.7795
+          ],
+          [
+            "평균 속력",
+            "1.3kn",
+            0.6503
+          ]
+        ]
+      },
+      {
+        "type": "static_mismatch",
+        "vessels": [
+          "C-0053"
+        ],
+        "risk": 50,
+        "level": "caution",
+        "summary": "C-0053: 화물선으로 신고했으나 길이 22m. 종합 위험도 50점(주의).",
+        "shap": []
+      }
+    ],
+    "db": {
+      "alerts_loaded": 491,
+      "kpi_keys": [
+        "monitored_vessels",
+        "model",
+        "data_range"
+      ]
+    },
+    "elapsed_sec": 78.0,
+    "measured_at": "2026-11-24T11:22:36+00:00"
   }
 }
