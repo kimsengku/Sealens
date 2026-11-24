@@ -1,0 +1,7 @@
+# 탐지 임계값 (Phase 4에서 채움). 하드코딩 금지 — 코드에서는 이 파일만 읽는다.
+dark_activity: {}
+rendezvous:
+  max_distance_m: 500   # 개요서 2.1 예시값
+deviation: {}
+loitering: {}
+static_mismatch: {}

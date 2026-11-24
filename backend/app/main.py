@@ -1,0 +1,19 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from .db import db_status
+from .settings import settings
+
+app = FastAPI(title="SeaLens API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/health")
+def health() -> dict:
+    db = db_status()
+    return {"status": "ok" if db["ok"] else "degraded", "service": "sealens-backend", "db": db}

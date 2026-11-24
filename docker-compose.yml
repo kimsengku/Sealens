@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: sealens
+      POSTGRES_PASSWORD: sealens   # 로컬 개발 전용 값
+      POSTGRES_DB: sealens
+    ports: ["5432:5432"]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sealens -d sealens"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      SEALENS_DATABASE_URL: postgresql+psycopg://sealens:sealens@db:5432/sealens
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_TARGET: http://backend:8000
+    ports: ["5173:5173"]
+    depends_on: [backend]
+
+  mobile-pwa:
+    build: ./mobile-pwa
+    environment:
+      API_TARGET: http://backend:8000
+    ports: ["5174:5174"]
+    depends_on: [backend]
+
+volumes:
+  dbdata:

@@ -1,0 +1,9 @@
+{
+  "name": "SeaLens 모바일 알림",
+  "short_name": "SeaLens",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1424",
+  "theme_color": "#0b1424",
+  "lang": "ko"
+}
