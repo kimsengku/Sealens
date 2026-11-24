@@ -1,1 +1,70 @@
-{}
+{
+  "phase2_noaa": {
+    "source_files": [
+      "AIS_2023_01_01.zip",
+      "AIS_2023_01_02.zip"
+    ],
+    "region": "US West - LA/Long Beach approaches",
+    "bbox": {
+      "lat_min": 32.8,
+      "lat_max": 34.6,
+      "lon_min": -120.8,
+      "lon_max": -117.4
+    },
+    "rows_per_file": {
+      "AIS_2023_01_01.zip": {
+        "total": 8156509,
+        "in_region": 308555
+      },
+      "AIS_2023_01_02.zip": {
+        "total": 7861566,
+        "in_region": 321475
+      }
+    },
+    "rows_total": 16018075,
+    "rows_in_region": 630030,
+    "vessels_in_region_raw": 788,
+    "missing_rate_after_normalize": {
+      "sog": 0.0015,
+      "cog": 0.2315,
+      "heading": 0.6761,
+      "vessel_type": 0.0,
+      "status": 0.5128,
+      "length": 0.1262,
+      "width": 0.235,
+      "draft": 0.727
+    },
+    "removed_invalid_mmsi": 173,
+    "removed_invalid_position": 0,
+    "removed_sog_over_max": 2,
+    "removed_duplicates": 28,
+    "removed_position_spikes": 1022,
+    "trips_before_min_points": 886,
+    "removed_short_trip_points": 194,
+    "trips": 834,
+    "rows_final": 628611,
+    "vessels_final": 751,
+    "time_start": "2023-01-01 00:00:00+00:00",
+    "time_end": "2023-01-02 23:59:59+00:00",
+    "report_interval_sec": {
+      "median": 179.0,
+      "p90": 356.0
+    },
+    "vessels_by_type_group": {
+      "요트·레저": 475,
+      "여객선": 71,
+      "화물선": 58,
+      "기타·미상": 49,
+      "예인·작업선": 49,
+      "유조선": 25,
+      "어선": 24
+    },
+    "sample": {
+      "rows": 2870,
+      "vessels": 13,
+      "bytes": 80013
+    },
+    "elapsed_sec": 39.7,
+    "measured_at": "2026-11-24T10:01:35+00:00"
+  }
+}

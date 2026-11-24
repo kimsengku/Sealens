@@ -20,3 +20,6 @@ __pycache__/
 
 # TypeScript 빌드 캐시
 *.tsbuildinfo
+
+# 가공 데이터 (원본 MMSI 포함 가능)
+data/processed/

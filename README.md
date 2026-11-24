@@ -6,7 +6,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 ## 진행 상태
 - [x] Phase 0: 전체 계획 — `docs/PLAN.md`, `docs/ARCHITECTURE.md`
 - [x] Phase 1: 뼈대 + Docker
-- [ ] Phase 2: AIS 데이터 파이프라인
+- [x] Phase 2: AIS 데이터 파이프라인 (NOAA 완료, 해수부 검증 대기)
+- [ ] Phase 3: 정상 항로 학습 + 수신 커버리지 맵
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -28,6 +29,22 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 ## 테스트
 - 컨테이너 안(DB 연결 포함): `docker compose exec -e SEALENS_REQUIRE_DB=1 backend pytest -q`
 - 로컬: `cd backend && .venv\Scripts\python -m pytest -q` (DB 테스트는 건너뜀)
+
+## 데이터 준비 (Phase 2)
+1. NOAA 원본을 `data/raw/noaa/`에 둔다: `AIS_2023_01_01.zip`, `AIS_2023_01_02.zip`
+   (https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/index.html)
+2. 파이썬 환경(최초 1회):
+   ```
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r ml/requirements.txt
+   ```
+3. 파이프라인 실행 → `data/processed/`(git 제외), `data/sample/noaa_sample.parquet`, 실측값 기록
+   ```
+   .venv\Scripts\python -m ml.data.ingest
+   ```
+4. 테스트: `.venv\Scripts\python -m pytest -q ml/tests`
+
+설정(해역·정제 기준·항해 분리 기준)은 `ml/config.yaml`.
 
 ## 폴더
 ```

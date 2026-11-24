@@ -1,0 +1,22 @@
+# 데이터 파이프라인 설정 (탐지 임계값은 backend/app/config/thresholds.yaml)
+noaa:
+  # NOAA 사전 학습 해역: LA/롱비치 접근 수역 + 산타바바라 해협 (DECISIONS.md 참고)
+  region_name: "US West - LA/Long Beach approaches"
+  bbox: {lat_min: 32.8, lat_max: 34.6, lon_min: -120.8, lon_max: -117.4}
+
+cleaning:
+  max_sog_kn: 50.0          # 이보다 큰 SOG는 비정상값으로 제거
+  max_implied_speed_kn: 60.0 # 연속 두 점 사이 계산 속력이 이보다 크면 위치 튐(spike)
+  valid_mmsi_min: 200000000  # 선박 MMSI 범위 (기지국·항로표지·항공기 제외)
+  valid_mmsi_max: 799999999
+
+trips:
+  gap_hours: 3.0     # 이 시간 이상 신호가 끊기면 다른 항해로 분리 (짧은 소실은 항해 안에 남겨 탐지에 사용)
+  min_points: 10     # 이보다 짧은 항해는 버림
+
+masking:
+  salt: "sealens-noaa"  # 가명 처리용 고정 값 (보안 비밀 아님)
+
+sample:
+  per_group: 6         # 선종 그룹별 선박 수
+  moving_median_sog: 3.0
