@@ -20,3 +20,27 @@ masking:
 sample:
   per_group: 6         # 선종 그룹별 선박 수
   moving_median_sog: 3.0
+
+routes:
+  groups: [C, T, P, G, F, X]   # 요트·레저(Y)는 정해진 항로가 없어 제외
+  group_merge: {T: C}          # 유조선은 화물선과 같은 통항분리수역을 써서 함께 학습 (DECISIONS.md)
+  min_route_vessels: 3         # 이보다 적은 선박이 지나간 군집은 항로로 보지 않음
+  min_sog_kn: 3.0              # 이보다 느린 점(정박·표류)은 항로 학습에서 제외
+  resample_sec: 120            # 항해별로 2분에 한 점만 사용 (보고 빈도 차이 보정)
+  heading_weight_nm: 5.0       # 침로 차이를 거리처럼 반영하는 가중치 (반대 방향 차선 분리)
+  min_cluster_size: 60
+  min_samples: 10
+  min_group_points: 300        # 이보다 점이 적은 선종 그룹은 건너뜀
+  bin_nm: 1.0                  # 중심선 구간 길이
+  min_bin_points: 3
+  width_quantile: 0.9          # 차선 폭 = 중심선까지 거리의 90% 분위
+  min_width_nm: 0.3
+  max_heading_diff_deg: 45     # 이탈 계산 시 진행 방향이 이만큼 이내인 차선만 비교
+
+coverage:
+  cell_deg: 0.05               # 격자 크기 (약 3NM)
+  gap_sec: 600                 # 다음 보고까지 10분 넘으면 '공백'
+  min_msgs: 50                 # 이보다 메시지가 적은 칸은 판단 보류(unknown)
+  min_vessels: 3
+  good_max_gap_rate: 0.05      # 공백 비율 5% 이하
+  good_max_median_interval_sec: 360

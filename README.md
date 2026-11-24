@@ -7,7 +7,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 0: 전체 계획 — `docs/PLAN.md`, `docs/ARCHITECTURE.md`
 - [x] Phase 1: 뼈대 + Docker
 - [x] Phase 2: AIS 데이터 파이프라인 (NOAA 완료, 해수부 검증 대기)
-- [ ] Phase 3: 정상 항로 학습 + 수신 커버리지 맵
+- [x] Phase 3: 정상 항로 학습 + 수신 커버리지 맵
+- [ ] Phase 4: 이상행위 탐지 규칙 5종
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -45,6 +46,14 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 4. 테스트: `.venv\Scripts\python -m pytest -q ml/tests`
 
 설정(해역·정제 기준·항해 분리 기준)은 `ml/config.yaml`.
+
+## 정상 항로·커버리지 맵 (Phase 3)
+```
+.venv\Scripts\python -m ml.routes      # 선종별 정상 항로 → ml/artifacts/routes_noaa.geojson
+.venv\Scripts\python -m ml.coverage    # 수신 커버리지 맵 → ml/artifacts/coverage_noaa.geojson
+.venv\Scripts\python -m ml.load_db     # PostGIS 적재 (docker compose 실행 중일 때)
+```
+결과 이미지: `docs/results/img/phase3_routes.png`, `phase3_coverage.png`
 
 ## 폴더
 ```

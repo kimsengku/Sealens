@@ -1,0 +1,14 @@
+-- Phase 3: 항로·커버리지 테이블 확장 (여러 번 실행해도 안전)
+ALTER TABLE routes ADD COLUMN IF NOT EXISTS route_id TEXT;
+ALTER TABLE routes ADD COLUMN IF NOT EXISTS type_group TEXT;
+ALTER TABLE routes ADD COLUMN IF NOT EXISTS course REAL;
+ALTER TABLE routes ADD COLUMN IF NOT EXISTS n_vessels INTEGER;
+ALTER TABLE routes ADD COLUMN IF NOT EXISTS source TEXT;
+CREATE INDEX IF NOT EXISTS routes_geom ON routes USING GIST (centerline);
+
+ALTER TABLE coverage_cells ADD COLUMN IF NOT EXISTS status TEXT;
+ALTER TABLE coverage_cells ADD COLUMN IF NOT EXISTS n_msgs INTEGER;
+ALTER TABLE coverage_cells ADD COLUMN IF NOT EXISTS n_vessels INTEGER;
+ALTER TABLE coverage_cells ADD COLUMN IF NOT EXISTS gap_rate REAL;
+ALTER TABLE coverage_cells ADD COLUMN IF NOT EXISTS source TEXT;
+CREATE INDEX IF NOT EXISTS coverage_geom ON coverage_cells USING GIST (cell);

@@ -66,5 +66,170 @@
     },
     "elapsed_sec": 39.7,
     "measured_at": "2026-11-24T10:01:35+00:00"
+  },
+  "phase3_routes": {
+    "points_used": 30132,
+    "routes_total": 53,
+    "per_group": {
+      "C": {
+        "points": 14780,
+        "clusters": 14,
+        "dropped_few_vessel_clusters": 10,
+        "noise_ratio": 0.2466
+      },
+      "P": {
+        "points": 7817,
+        "clusters": 19,
+        "dropped_few_vessel_clusters": 11,
+        "noise_ratio": 0.3822
+      },
+      "G": {
+        "points": 5868,
+        "clusters": 16,
+        "dropped_few_vessel_clusters": 3,
+        "noise_ratio": 0.3284
+      },
+      "F": {
+        "points": 335,
+        "clusters": 2,
+        "dropped_few_vessel_clusters": 1,
+        "noise_ratio": 0.0
+      },
+      "X": {
+        "points": 1332,
+        "clusters": 2,
+        "dropped_few_vessel_clusters": 1,
+        "noise_ratio": 0.0691
+      }
+    },
+    "insample_corridor": {
+      "C": {
+        "points": 14780,
+        "inside_ratio": 0.6237,
+        "within_1nm_ratio": 0.6815,
+        "median_deviation_nm": 0.26
+      },
+      "F": {
+        "points": 335,
+        "inside_ratio": 0.4299,
+        "within_1nm_ratio": 0.4149,
+        "median_deviation_nm": 0.254
+      },
+      "G": {
+        "points": 5868,
+        "inside_ratio": 0.5445,
+        "within_1nm_ratio": 0.7176,
+        "median_deviation_nm": 0.276
+      },
+      "P": {
+        "points": 7817,
+        "inside_ratio": 0.4012,
+        "within_1nm_ratio": 0.442,
+        "median_deviation_nm": 1.714
+      },
+      "X": {
+        "points": 1332,
+        "inside_ratio": 0.464,
+        "within_1nm_ratio": 0.4685,
+        "median_deviation_nm": 0.274
+      },
+      "all": {
+        "points": 30132,
+        "inside_ratio": 0.5413,
+        "within_1nm_ratio": 0.614
+      }
+    },
+    "holdout": {
+      "train_day": "2023-01-01",
+      "test_day": "2023-01-02",
+      "routes_trained": 20,
+      "per_group_train": {
+        "C": {
+          "points": 5480,
+          "clusters": 8,
+          "dropped_few_vessel_clusters": 11,
+          "noise_ratio": 0.1838
+        },
+        "P": {
+          "points": 3425,
+          "clusters": 9,
+          "dropped_few_vessel_clusters": 6,
+          "noise_ratio": 0.2841
+        },
+        "G": {
+          "points": 2114,
+          "clusters": 1,
+          "dropped_few_vessel_clusters": 1,
+          "noise_ratio": 0.0232
+        },
+        "F": {
+          "points": 108,
+          "skipped": true
+        },
+        "X": {
+          "points": 380,
+          "clusters": 2,
+          "dropped_few_vessel_clusters": 0,
+          "noise_ratio": 0.3079
+        }
+      },
+      "corridor": {
+        "C": {
+          "points": 9300,
+          "inside_ratio": 0.4411,
+          "within_1nm_ratio": 0.5727,
+          "median_deviation_nm": 0.391
+        },
+        "F": {
+          "points": 227,
+          "inside_ratio": 0.1894,
+          "within_1nm_ratio": 0.2907,
+          "median_deviation_nm": 3.031
+        },
+        "G": {
+          "points": 3754,
+          "inside_ratio": 0.2214,
+          "within_1nm_ratio": 0.2059,
+          "median_deviation_nm": 0.665
+        },
+        "P": {
+          "points": 4392,
+          "inside_ratio": 0.2209,
+          "within_1nm_ratio": 0.237,
+          "median_deviation_nm": 10.248
+        },
+        "X": {
+          "points": 952,
+          "inside_ratio": 0.2153,
+          "within_1nm_ratio": 0.2868,
+          "median_deviation_nm": 10.185
+        },
+        "all": {
+          "points": 18625,
+          "inside_ratio": 0.3303,
+          "within_1nm_ratio": 0.4016
+        }
+      }
+    },
+    "elapsed_sec": 3.3,
+    "measured_at": "2026-11-24T10:06:51+00:00"
+  },
+  "phase3_coverage": {
+    "cells_with_data": 758,
+    "cells_by_status": {
+      "unknown": 498,
+      "good": 260
+    },
+    "msgs_by_status": {
+      "good": 604491,
+      "unknown": 23286
+    },
+    "weighted_gap_rate_by_status": {
+      "good": 0.011,
+      "unknown": 0.0032
+    },
+    "total_intervals": 627777,
+    "elapsed_sec": 1.4,
+    "measured_at": "2026-11-24T10:07:25+00:00"
   }
 }
