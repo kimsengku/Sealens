@@ -40,3 +40,25 @@ def test_stats_summary():
     assert s["monitored_vessels"] > 0
     assert s["model"]["f1"] >= 0.85
     assert set(s["by_type_today"]) == {"dark", "rendezvous", "deviation", "loitering", "static_mismatch"}
+
+
+def test_history_search_filters_and_pagination():
+    all_ = client.get("/alerts/search", params={"limit": 5}).json()
+    assert all_["total"] >= len(all_["items"]) > 0
+    p2 = client.get("/alerts/search", params={"limit": 5, "offset": 5}).json()
+    assert not {x["id"] for x in all_["items"]} & {x["id"] for x in p2["items"]}
+    dark = client.get("/alerts/search", params={"type": "dark", "source": "noaa", "limit": 50}).json()
+    assert dark["items"] and all(x["type"] == "dark" and x["source"] == "noaa" for x in dark["items"])
+    v = dark["items"][0]["vessels"][0]
+    found = client.get("/alerts/search", params={"vessel": v, "limit": 50}).json()
+    assert all(any(v in y for y in x["vessels"]) for x in found["items"])
+    by_risk = client.get("/alerts/search", params={"sort": "risk", "limit": 10}).json()["items"]
+    assert [x["risk"] for x in by_risk] == sorted((x["risk"] for x in by_risk), reverse=True)
+
+
+def test_stats_overview_and_thresholds():
+    o = client.get("/stats/overview").json()
+    assert o["detection"]["hybrid_gbm(supervised)"]["f1"] >= 0.85
+    assert o["data"]["rows_final"] > 0 and o["daily"] and o["risk_hist"]
+    th = client.get("/config/thresholds").json()
+    assert th["rendezvous"]["max_distance_m"] == 500

@@ -130,6 +130,12 @@ http://localhost:5174 (휴대폰 크기로 보려면 브라우저 개발자 도�
 - 푸시: 설정 탭 → '알림 받기' → 브라우저 알림 허용 → '테스트 알림 보내기'. 재생 중 위험도 85 이상 새 경보는 자동 발송
 - VAPID 키는 처음 실행 시 `secrets/`에 생성 (git 제외)
 
+## 이력·통계·설정 (관제 웹 메뉴)
+- 이력 http://localhost:5173/history — 전체 경보 검색·필터, 행을 누르면 상세
+- 통계 http://localhost:5173/stats — 실측 성능·데이터 규모·일별 경보·위험도 분포
+- 설정 http://localhost:5173/settings — 재생 제어(처음부터·배속·정지·시작 시각), 현재 탐지 기준
+- 화면의 시각은 **재생 중인 과거 데이터의 시각**(2023-01, PST)이며, 헤더에 현재 시각(KST)을 함께 표시
+
 ## 폴더
 ```
 backend/      FastAPI (app/main.py, app/config/thresholds.yaml)

@@ -1,7 +1,7 @@
 // 목업 3 왼쪽: 알림 배너 + 이상 경보 목록
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { bannerText, CHIP, EventType, hm, MAlert, MList, riskColor, TYPE_SHORT } from "../api";
+import { bannerText, CHIP, dataTime, EventType, hm, MAlert, MList, riskColor, TYPE_SHORT } from "../api";
 import { LiveAlert } from "../useAlerts";
 
 const ORDER: EventType[] = ["dark", "rendezvous", "deviation", "loitering", "static_mismatch"];
@@ -68,6 +68,10 @@ export function AlertsScreen({ list, latest }: { list: MList | null; latest: Liv
         <span className="ml-auto text-[13px] px-3 py-1 rounded-full border border-dark/60 text-[#ff8a8f] bg-dark/10" data-testid="unconfirmed">
           미확인 {list?.unconfirmed ?? 0}
         </span>
+      </div>
+
+      <div className="text-muted text-[12px] -mt-2" data-testid="data-clock">
+        {list?.clock ? `과거 AIS 재생 중(실시간 재현) · 데이터 시각 ${dataTime(list.clock)} PST` : "과거 AIS 데이터 기준 경보"}
       </div>
 
       <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" data-testid="chips">

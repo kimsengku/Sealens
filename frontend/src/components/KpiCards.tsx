@@ -21,7 +21,7 @@ export function KpiCards({ stats, activeVessels }: { stats: LiveStats | null; ac
       <Card testid="kpi-vessels" label="모니터링 선박" value={activeVessels != null ? activeVessels.toLocaleString() : "-"} unit="척" />
       <Card
         testid="kpi-alerts"
-        label="금일 이상 경보"
+        label="금일 이상 경보 (데이터 날짜)"
         value={stats ? String(stats.alerts_today) : "-"}
         extra={
           stats && (

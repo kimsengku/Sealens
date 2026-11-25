@@ -76,6 +76,12 @@ let offset = 0;
 export function setOffset(h: number) {
   offset = h;
 }
+export function dataTime(iso: string | null | undefined) {
+  if (!iso) return "";
+  const d = new Date(new Date(iso).getTime() + offset * 3600_000);
+  const p = (x: number) => String(x).padStart(2, "0");
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
 export function hm(iso: string | null | undefined) {
   if (!iso) return "-";
   const d = new Date(new Date(iso).getTime() + offset * 3600_000);

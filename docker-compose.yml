@@ -26,6 +26,7 @@ services:
     volumes:
       - ./data/processed:/srv/data/processed:ro   # 재생용 항적 (git 제외, python -m ml.data.ingest 로 생성)
       - ./secrets:/srv/secrets                     # Web Push VAPID 키 (처음 실행 시 생성, git 제외)
+      - ./docs/results:/srv/docs/results:ro        # 통계 화면이 읽는 실측값(metrics.json)
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }

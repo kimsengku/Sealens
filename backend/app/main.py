@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api import router
+from .insights import router as insights_router
 from .mobile import router as mobile_router
 from .push import router as push_router
 from .dashboard import router as dashboard_router
@@ -16,6 +17,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(insights_router)
 app.include_router(router)
 app.include_router(live_router)
 app.include_router(dashboard_router)
