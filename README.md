@@ -129,7 +129,7 @@ docs/          PLAN · ARCHITECTURE · DECISIONS · TROUBLESHOOTING · DEMO · R
 
 ## 문서
 - 계획 [PLAN.md](docs/PLAN.md) · 구조 [ARCHITECTURE.md](docs/ARCHITECTURE.md) · 결정 [DECISIONS.md](docs/DECISIONS.md) · 문제 해결 [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
-- 실측 결과 [RESULTS.md](docs/results/RESULTS.md) · 시연 [DEMO.md](docs/DEMO.md) · 결과보고서 자료 [REPORT_MATERIALS.md](docs/REPORT_MATERIALS.md)
+- 실측 결과 [RESULTS.md](docs/results/RESULTS.md) · 시연 [DEMO.md](docs/DEMO.md) · 결과보고서 자료 [REPORT_MATERIALS.md](docs/REPORT_MATERIALS.md) · **결과보고서 쪽별 작성 가이드 [REPORT_GUIDE.md](docs/REPORT_GUIDE.md)**
 
 ## 진행 기록
 Phase 0 계획 → 1 뼈대·Docker → 2 데이터 → 3 항로·커버리지 → 4 규칙 5종 → 5 AI·합성 이상·평가 → 6 위험도·SHAP·요약 → 7 재생·WebSocket → 8 대시보드 → 9 상세 분석 → 10 모바일 PWA·푸시 → 11 테스트·문서 (`git log --oneline`)

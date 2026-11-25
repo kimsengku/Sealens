@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>SeaLens 작품 구성도</title>
+<!-- 결과보고서 3쪽 '작품 구성도'용. 흰 배경 인쇄용. 캡처: 1200×1500 -->
+<style>
+  * { box-sizing: border-box; }
+  body { word-break: keep-all; margin: 0; background: #fff; font-family: "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; color: #1b2433; }
+  .page { width: 1200px; padding: 36px 40px; }
+  h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; }
+  .sub { color: #5b6b82; font-size: 15px; margin-bottom: 26px; }
+  .row { display: flex; gap: 18px; align-items: stretch; }
+  .lane { border: 2px solid #c9d6ea; border-radius: 16px; padding: 16px 18px 18px; margin-bottom: 14px; position: relative; }
+  .lane h2 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+  .box { flex: 1; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; border: 1.5px solid; }
+  .box b { display: block; font-size: 15.5px; margin-bottom: 3px; }
+  .box small { color: #5b6b82; font-size: 12.5px; }
+  .data .box { background: #f2f6fc; border-color: #9fb5d8; }
+  .learn .box { background: #eef8f2; border-color: #8ccaa5; }
+  .rt .box { background: #fff6ea; border-color: #f0b46a; }
+  .ui .box { background: #f4efff; border-color: #b49cf0; }
+  .data { border-color: #9fb5d8; } .learn { border-color: #8ccaa5; } .rt { border-color: #f0b46a; } .ui { border-color: #b49cf0; }
+  .data .tag { background: #dbe6f7; color: #2c5aa0; } .learn .tag { background: #d6f0e0; color: #217a46; }
+  .rt .tag { background: #fde5c4; color: #a35b00; } .ui .tag { background: #e6dcfc; color: #5b3cc4; }
+  .arrow { text-align: center; color: #7d8ca3; font-size: 22px; line-height: 1; margin: -4px 0 10px; }
+  .arrow span { font-size: 13px; vertical-align: middle; margin-left: 6px; }
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+  .five div { background: #fff; border: 1.5px solid #f0b46a; border-radius: 10px; padding: 8px 6px; font-size: 12.5px; text-align: center; font-weight: 600; }
+  .five div small { display: block; font-weight: 400; color: #6b7a90; font-size: 11.5px; margin-top: 2px; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+  .kpi div { border-radius: 12px; background: #1f3a68; color: #fff; padding: 12px 14px; }
+  .kpi b { display: block; font-size: 24px; }
+  .kpi span { font-size: 12.5px; color: #c9d8f2; }
+  .foot { color: #6b7a90; font-size: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>SeaLens 작품 구성도</h1>
+  <div class="sub">AIS 항적 빅데이터 → 정상 패턴 학습 → 이상행위 5종 탐지 → 위험도·판단 근거 → 관제 웹·모바일 알림</div>
+
+  <div class="lane data">
+    <h2>① 데이터 수집·정제 <span class="tag">공개 데이터</span></h2>
+    <div class="row">
+      <div class="box"><b>NOAA MarineCadastre AIS</b>2023-01-01~07 (7일)<br/><small>원본 55,774,952행</small></div>
+      <div class="box"><b>정제·항해 분할</b>해역 추출, 이상 좌표·속력·중복·위치 튐 제거, 3시간 공백 기준 항해 분리<br/><small>→ 2,216,035행 · 선박 980척 · 항해 1,425개</small></div>
+      <div class="box"><b>가명 처리</b>MMSI·선박명 제거 → 가상 ID (예: C-0217)<br/><small>개인정보·식별정보 보호</small></div>
+      <div class="box"><b>PostgreSQL 16 + PostGIS</b>항로·커버리지·이벤트·경보 저장<br/><small>Docker Compose</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="lane learn">
+    <h2>② 정상 패턴 학습 · AI 모델 <span class="tag">오프라인 학습 (GPU)</span></h2>
+    <div class="row">
+      <div class="box"><b>정상 항로 (HDBSCAN)</b>선종별 방향 차선 군집 138개, 차선 중심선·폭<br/><small>항로 이탈 거리(NM) 계산</small></div>
+      <div class="box"><b>수신 커버리지 맵</b>0.05° 격자별 수신 간격·공백률 → 양호/불량/보류<br/><small>자연 음영 vs 의도적 소실 구분</small></div>
+      <div class="box"><b>합성 이상 주입</b>정상 항적에 소실·이탈·접선·배회 패턴을 넣어 학습·평가 데이터 생성</div>
+      <div class="box"><b>AI 모델</b>LSTM 항적 예측 · Transformer AutoEncoder · Isolation Forest → <b style="display:inline">결합 모델(GBM)</b><br/><small>F1 0.882 (목표 0.85)</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼ <span>학습 결과(항로·커버리지·모델 파일)</span></div>
+
+  <div class="lane rt">
+    <h2>③ 실시간 탐지 · 위험도 산출 <span class="tag">백엔드 (FastAPI)</span></h2>
+    <div class="row">
+      <div class="box" style="flex:0.9"><b>실시간 재생 (replay)</b>과거 AIS를 시간순 ×8 재생<br/><small>유료 피드 없이 실시간 재현<br/>7,498 메시지/초 처리</small></div>
+      <div class="box" style="flex:2.8"><b>이상행위 탐지 규칙 5종</b>(재생 시각 10분마다, 최근 6시간 항적)
+        <div class="five">
+          <div>AIS 신호 소실<small>수신 양호 해역 30분↑ 공백</small></div>
+          <div>선박 간 접선<small>500m·3kn 이하·30분↑</small></div>
+          <div>정상 항로 이탈<small>차선 2NM·폭 3배↑</small></div>
+          <div>장시간 배회<small>2시간 3NM 내 선회</small></div>
+          <div>정적정보 불일치<small>선종·길이 vs 운항</small></div>
+        </div>
+      </div>
+      <div class="box" style="flex:1.1"><b>위험도 0~100</b>규칙 점수 + AI 이상 점수 결합<br/><b style="display:inline">SHAP</b> 판단 근거 · 한국어 <b style="display:inline">자동 요약</b><br/><small>경보 1건 66ms</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼ <span>WebSocket (왕복 2.1ms) · REST API · Web Push</span></div>
+
+  <div class="lane ui">
+    <h2>④ 관제 · 현장 대응 <span class="tag">React · PWA</span></h2>
+    <div class="row">
+      <div class="box"><b>관제 대시보드</b>KPI, 실시간 항적 지도(학습 항로·경보), 위험도순 경보, 시간대·유형별 차트</div>
+      <div class="box"><b>이상 선박 상세 분석</b>항적 재생(실제 vs AI 예측), 시계열, SHAP, 자동 요약, 타임라인, 조치</div>
+      <div class="box"><b>이력 · 통계 · 설정</b>경보 검색, 실측 성능, 재생 제어·탐지 기준</div>
+      <div class="box"><b>모바일 알림 앱 (PWA)</b>고위험(85↑) 푸시, 경보 상세, 현장 출동·VHF·집중 추적·오탐 신고</div>
+    </div>
+  </div>
+
+  <div class="kpi">
+    <div><b>F1 0.882</b><span>이상 탐지 (합성 이상 시험, 목표 0.85)</span></div>
+    <div><b>184 → 2건</b><span>항로 이탈 경보 (규칙만 → AI 결합)</span></div>
+    <div><b>0.426 NM</b><span>LSTM 21분 예측 오차 (등속 0.456)</span></div>
+    <div><b>7,498 msg/s</b><span>실시간 처리량 (×8 재생 필요 28.8)</span></div>
+  </div>
+  <div class="foot">모든 수치는 스크립트 실측값 (docs/results/RESULTS.md) · 지도 데이터: Natural Earth · AIS: NOAA MarineCadastre</div>
+</div>
+</body>
+</html>
