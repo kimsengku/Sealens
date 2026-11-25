@@ -63,7 +63,10 @@ export function DetailMap({ d, t, offset }: { d: AlertDetail; t: number; offset:
     const m = new maplibregl.Map({ container: box.current, style: STYLE(), center: [d.lon, d.lat], zoom: 9, attributionControl: false, dragRotate: false });
     const fit = () => {
       m.resize();
-      m.fitBounds(bounds, { padding: { top: 90, bottom: 120, left: 140, right: 180 }, duration: 0, maxZoom: 12 });
+      // 좁은 지도에서는 여백을 줄임 (넓은 여백 그대로면 항적이 한쪽으로 몰림)
+      const w = m.getContainer().clientWidth;
+      const pad = w < 700 ? { top: 70, bottom: 80, left: 50, right: 70 } : { top: 90, bottom: 120, left: 140, right: 180 };
+      m.fitBounds(bounds, { padding: pad, duration: 0, maxZoom: 12 });
     };
     m.once("load", fit);
     const ro = new ResizeObserver(fit);
@@ -154,7 +157,7 @@ export function DetailMap({ d, t, offset }: { d: AlertDetail; t: number; offset:
         }
       }
       if (t >= tStart) {
-        add(lstm, `AI(LSTM) 예측 (${localTime(d.end_ts, offset, false)})${ev.pred_error_lstm_nm != null ? ` · 오차 ${Number(ev.pred_error_lstm_nm).toFixed(1)}NM` : ""}`, "#79a8ff", "bottom-right", [-10, -8]);
+        add(lstm, `AI(LSTM) 예측 (${localTime(d.end_ts, offset, false)})${ev.pred_error_lstm_nm != null ? ` · 오차 ${Number(ev.pred_error_lstm_nm).toFixed(1)}NM` : ""}`, "#79a8ff", m.getContainer().clientWidth < 700 ? "left" : "bottom-right", m.getContainer().clientWidth < 700 ? [12, 0] : [-10, -8]);
         add(dr, "등속 예측 (판정 기준)", "#a9b8d3", "bottom-left", [8, -8]);
       }
     }

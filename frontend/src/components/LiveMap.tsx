@@ -239,7 +239,7 @@ export function LiveMap({ config, vessels, version, alerts }: Props) {
     <div className="card relative overflow-hidden h-[460px] lg:h-full">
       <div ref={box} className="absolute inset-0" data-testid="live-map" />
       <div className="absolute left-3 top-3 bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 text-sm 2xl:text-base font-semibold">실시간 항적 지도</div>
-      <div className="absolute right-3 top-3 max-w-[calc(100%-180px)] bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 flex flex-wrap justify-end gap-x-3 gap-y-1 text-[11.5px] 2xl:text-[13px]">
+      <div className="hidden md:flex absolute right-3 top-3 max-w-[calc(100%-180px)] bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 flex-wrap justify-end gap-x-3 gap-y-1 text-[11.5px] 2xl:text-[13px]">
         {[["정상", "#8fa3c4"], ["신호 소실", TYPE_COLOR.dark], ["접선·배회", TYPE_COLOR.loitering], ["항로 이탈", TYPE_COLOR.deviation], ["학습된 정상 항로", "#1f4fa0"]].map(([n, c]) => (
           <span key={n} className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-sm" style={{ background: c }} />

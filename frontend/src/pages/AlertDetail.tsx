@@ -113,22 +113,22 @@ export function AlertDetail() {
         <button onClick={() => nav(-1)} className="text-muted hover:text-ink text-xl">‹</button>
         <h1 className="title">이상 선박 상세 분석</h1>
         <span className="text-muted text-xs 2xl:text-base">경보 #{d.id} · 선박 {d.vessels.join(" ↔ ")} (MMSI 비공개)</span>
-        <div className="ml-auto flex gap-2">
+        <div className="md:ml-auto flex flex-wrap gap-2 min-w-0 max-w-full">
           <span className="pill font-semibold" style={{ color: riskColor(d.risk), borderColor: riskColor(d.risk) + "90", background: riskColor(d.risk) + "1a" }} data-testid="risk-pill">
             위험도 {d.risk} · {LEVEL_NAME[d.level]}
           </span>
-          <span className="pill">유형: {typeTags.join(" + ")}</span>
+          <span className="pill truncate max-w-full">유형: {typeTags.join(" + ")}</span>
         </div>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_clamp(340px,31vw,520px)] gap-3 2xl:gap-4 flex-1 min-h-0">
         <div className="flex flex-col gap-3 2xl:gap-4 min-h-0 min-w-0">
-          <div className="card relative overflow-hidden flex-[1.3] min-h-[360px] lg:min-h-0">
+          <div className="card relative overflow-hidden flex-[1.3] min-h-[440px] lg:min-h-0">
             <DetailMap d={d} t={t} offset={off} />
             <div className="absolute left-3 top-3 bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 text-sm 2xl:text-base font-semibold">
-              {d.type === "dark" ? "항적 재생 · 실제 항적 vs AI 예측 위치" : `항적 재생 · ${d.type_name} 구간`}
+              {d.type === "dark" ? <>항적 재생<span className="hidden sm:inline"> · 실제 항적 vs AI 예측 위치</span></> : `항적 재생 · ${d.type_name} 구간`}
             </div>
-            <div className="absolute left-3 right-3 2xl:right-auto bottom-[60px] 2xl:bottom-[68px] bg-bg/90 border border-line rounded-lg px-3 py-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] 2xl:text-[12.5px]">
+            <div className="hidden md:flex absolute left-3 right-3 2xl:right-auto bottom-[60px] 2xl:bottom-[68px] bg-bg/90 border border-line rounded-lg px-3 py-1.5 flex-wrap gap-x-3 gap-y-1 text-[11.5px] 2xl:text-[12.5px]">
               <span className="flex items-center gap-2"><span className="w-6 h-[3px] bg-white" /> 실제 AIS 항적</span>
               {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-[3px] border-dashed border-[#4f8cff]" /> LSTM 예측</span>}
               {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-2 border-dashed border-[#8fa3c4]" /> 등속 예측</span>}
@@ -152,6 +152,15 @@ export function AlertDetail() {
               </div>
               <span className="text-sm tabular-nums text-ink/90">{localTime(new Date(t).toISOString(), off, false)} / ×{PLAY_SPEED}</span>
             </div>
+          </div>
+          <div className="md:hidden card px-3 py-2 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px]" data-testid="legend-below">
+              <span className="flex items-center gap-2"><span className="w-6 h-[3px] bg-white" /> 실제 AIS 항적</span>
+              {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-[3px] border-dashed border-[#4f8cff]" /> LSTM 예측</span>}
+              {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-2 border-dashed border-[#8fa3c4]" /> 등속 예측</span>}
+              {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-2 border-dotted border-dark" /> 신호 공백</span>}
+              {d.type !== "dark" && <span className="flex items-center gap-2"><span className="w-6 h-1 rounded" style={{ background: TYPE_COLOR[d.type] }} /> {d.type_name} 구간</span>}
+              {Object.keys(d.tracks).length > 1 && <span className="flex items-center gap-2"><span className="w-6 h-[3px] bg-[#a78bfa]" /> 관련 선박</span>}
+              {d.route && <span className="flex items-center gap-2"><span className="w-6 h-2.5 rounded bg-[#1f4fa0]" /> 학습된 정상 항로</span>}
           </div>
           <div className="flex-1 min-h-[220px] lg:min-h-0">
             <TimeSeries d={d} t={t} offset={off} />
