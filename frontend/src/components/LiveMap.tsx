@@ -8,6 +8,8 @@ import { PathStyleExtension } from "@deck.gl/extensions";
 import { AlertDetail, AlertItem, getJSON, hexToRgb, MapConfig, TYPE_COLOR, Vessel } from "../api";
 
 // geojson은 지도 작업 스레드에서 읽으므로 절대 주소여야 함 (TROUBLESHOOTING 15)
+// npm run land 범위와 같게 유지
+const LAND_BOUNDS: [[number, number], [number, number]] = [[-128, 28], [-110, 39.5]];
 const STYLE = (): maplibregl.StyleSpecification => ({
   version: 8,
   sources: { land: { type: "geojson", data: `${window.location.origin}/land.geojson` } },
@@ -45,6 +47,7 @@ export function LiveMap({ config, vessels, version, alerts }: Props) {
       zoom: 7,
       attributionControl: false,
       dragRotate: false,
+      maxBounds: LAND_BOUNDS, // 해안선 데이터 범위 밖은 보이지 않게
     });
     // 레이아웃이 잡힌 뒤 해역에 맞춤 (생성 순간에는 영역 크기가 0일 수 있음)
     const fit = () => {

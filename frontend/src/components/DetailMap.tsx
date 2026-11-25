@@ -9,6 +9,8 @@ import { AlertDetail, hexToRgb, localTime, TYPE_COLOR } from "../api";
 
 type P = [number, number];
 const dash = new PathStyleExtension({ dash: true });
+// npm run land 범위와 같게 유지
+const LAND_BOUNDS: [[number, number], [number, number]] = [[-128, 28], [-110, 39.5]];
 const STYLE = (): maplibregl.StyleSpecification => ({
   version: 8,
   sources: { land: { type: "geojson", data: `${window.location.origin}/land.geojson` } },
@@ -60,7 +62,7 @@ export function DetailMap({ d, t, offset }: { d: AlertDetail; t: number; offset:
     const lons = all.map((p) => p[0]);
     const lats = all.map((p) => p[1]);
     const bounds: [P, P] = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
-    const m = new maplibregl.Map({ container: box.current, style: STYLE(), center: [d.lon, d.lat], zoom: 9, attributionControl: false, dragRotate: false });
+    const m = new maplibregl.Map({ container: box.current, style: STYLE(), center: [d.lon, d.lat], zoom: 9, attributionControl: false, dragRotate: false, maxBounds: LAND_BOUNDS });
     const fit = () => {
       m.resize();
       // 좁은 지도에서는 여백을 줄임 (넓은 여백 그대로면 항적이 한쪽으로 몰림)
