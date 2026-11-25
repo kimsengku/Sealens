@@ -31,6 +31,8 @@ class LiveService:
         self._resources = None
         self.error: str | None = None
         self.start_clock: pd.Timestamp | None = None
+        self.push_min_risk = int(load_thresholds()["mobile"]["push_min_risk"])
+        self.push_log: list[dict] = []
 
     # ---------- 자원 (첫 시작 때 한 번 읽음) ----------
     def _load(self):
@@ -112,10 +114,20 @@ class LiveService:
                         self.alerts_sent.append(msg)
                         await self.broadcast({"type": "alert", "clock": clock.isoformat(), "sent_at": time.time(),
                                               "alert": msg})
+                        if msg["risk"] >= self.push_min_risk and not msg["update"]:
+                            loop.run_in_executor(None, self._push, msg)  # 발송 결과를 기다리지 않음
                 await self.broadcast({"type": "status", **self.status()})
             await asyncio.sleep(max(0.0, tick - (time.perf_counter() - t0)))
         self.running = False
         await self.broadcast({"type": "status", **self.status()})
+
+    def _push(self, msg: dict) -> None:
+        try:
+            from ..push import alert_payload, send_all
+            r = send_all(alert_payload(msg))
+            self.push_log.append({"alert": msg["id"], **r})
+        except Exception as exc:  # noqa: BLE001 - 푸시 실패가 재생을 멈추면 안 됨
+            self.push_log.append({"alert": msg["id"], "error": f"{type(exc).__name__}: {exc}"})
 
     def _store(self, found: list[dict]) -> list[int]:
         import psycopg
@@ -144,6 +156,7 @@ class LiveService:
             "detect_runs": st.detect_runs if st else 0,
             "last_detect_sec": round(st.detect_sec[-1], 3) if st and st.detect_sec else None,
             "clients": len(self.clients),
+            "push_log": self.push_log[-5:],
         }
 
     def snapshot(self) -> dict:

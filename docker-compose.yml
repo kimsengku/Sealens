@@ -22,8 +22,10 @@ services:
     environment:
       SEALENS_DATABASE_URL: postgresql+psycopg://sealens:sealens@db:5432/sealens
       SEALENS_PG_DSN: postgresql://sealens:sealens@db:5432/sealens
+      SEALENS_SECRETS: /srv/secrets
     volumes:
       - ./data/processed:/srv/data/processed:ro   # 재생용 항적 (git 제외, python -m ml.data.ingest 로 생성)
+      - ./secrets:/srv/secrets                     # Web Push VAPID 키 (처음 실행 시 생성, git 제외)
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }

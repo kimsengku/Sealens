@@ -12,7 +12,7 @@ const MENU = [
 export function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation();
   return (
-    <div className="flex h-full min-h-screen">
+    <div className="flex min-h-screen lg:h-screen lg:overflow-hidden">
       <aside className="w-[72px] shrink-0 border-r border-line bg-bg flex flex-col items-center py-4 gap-3">
         <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-teal-400 grid place-items-center font-bold text-white text-sm mb-4">
           SL
@@ -30,7 +30,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </NavLink>
         ))}
       </aside>
-      <main className="flex-1 min-w-0">{children}</main>
+      <main className="flex-1 min-w-0 lg:overflow-y-auto">{children}</main>
     </div>
   );
 }

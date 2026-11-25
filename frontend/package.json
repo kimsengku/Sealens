@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "land": "node scripts/build-land.mjs -122.0 32.0 -116.5 35.4"
+    "land": "node scripts/build-land.mjs -124.0 31.0 -114.5 36.5"
   },
   "dependencies": {
     "@deck.gl/core": "^9.0.38",

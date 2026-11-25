@@ -30,8 +30,8 @@ export function HourlyChart({ stats }: { stats: LiveStats | null }) {
   const night = peak && (peak.local_hour >= 19 || peak.local_hour < 6);
   const peakText = peak && peak.count > 0 ? `${night ? "야간 " : ""}${NAMES[dominant(peak) ?? "dark"]} 집중` : "";
   return (
-    <div className="card p-5 h-full flex flex-col">
-      <h2 className="text-lg font-semibold mb-2">시간대별 이상 이벤트 (최근 24시간)</h2>
+    <div className="card p-3 2xl:p-5 h-[200px] lg:h-full flex flex-col">
+      <h2 className="panel-title mb-1">시간대별 이상 이벤트 (최근 24시간)</h2>
       <div className="flex-1 min-h-0" data-testid="hourly-chart">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 24, right: 8, left: 8, bottom: 0 }}>
@@ -65,14 +65,14 @@ export function TypeBars({ stats }: { stats: LiveStats | null }) {
   const counts = stats?.by_type_today;
   const max = Math.max(1, ...order.map((t) => counts?.[t] ?? 0));
   return (
-    <div className="card p-5 h-full">
-      <h2 className="text-lg font-semibold mb-4">유형별 이상 탐지 (금일)</h2>
-      <div className="flex flex-col gap-3" data-testid="type-bars">
+    <div className="card p-3 2xl:p-5 h-full flex flex-col">
+      <h2 className="panel-title mb-2 2xl:mb-4">유형별 이상 탐지 (금일)</h2>
+      <div className="flex flex-col justify-between flex-1 gap-1" data-testid="type-bars">
         {order.map((t) => {
           const n = counts?.[t] ?? 0;
           return (
-            <div key={t} className="flex items-center gap-3 text-sm">
-              <span className="w-28 text-ink/90">{NAMES[t]}</span>
+            <div key={t} className="flex items-center gap-3 text-[12.5px] 2xl:text-sm">
+              <span className="w-24 2xl:w-28 text-ink/90 truncate">{NAMES[t]}</span>
               <div className="flex-1 h-2.5 rounded-full bg-panel2 overflow-hidden">
                 <div className="h-full rounded-full" style={{ width: `${(n / max) * 100}%`, background: TYPE_COLOR[t] }} />
               </div>

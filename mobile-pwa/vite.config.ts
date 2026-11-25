@@ -11,6 +11,6 @@ export default defineConfig({
     port: 5174,
     strictPort: true,
     watch: process.env.VITE_POLL ? { usePolling: true, interval: 300 } : undefined,
-    proxy: { "/api": { target: apiTarget, rewrite: (p) => p.replace(/^\/api/, "") } },
+    proxy: { "/api": { target: apiTarget, ws: true, rewrite: (p) => p.replace(/^\/api/, "") } },
   },
 });

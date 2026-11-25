@@ -21,7 +21,7 @@ function Info({ k, v, color }: { k: string; v: string; color?: string }) {
   return (
     <div>
       <div className="text-muted text-[13px]">{k}</div>
-      <div className="font-semibold text-[16px]" style={{ color }}>{v}</div>
+      <div className="font-semibold text-[14px] 2xl:text-[16px]" style={{ color }}>{v}</div>
     </div>
   );
 }
@@ -79,7 +79,14 @@ export function AlertDetail() {
     return () => cancelAnimationFrame(raf);
   }, [playing, range]);
 
-  if (err) return <div className="p-10 text-dark">경보를 불러오지 못했습니다: {err}</div>;
+  if (err)
+    return (
+      <div className="p-10 flex flex-col gap-3">
+        <div className="text-dark font-semibold">경보 #{id}를 찾을 수 없습니다.</div>
+        <div className="text-muted text-sm">실시간 재생을 다시 시작하면 이전 실시간 경보는 초기화됩니다. 관제 화면에서 현재 경보를 선택해 주세요.</div>
+        <button onClick={() => nav("/")} className="self-start pill">관제 화면으로</button>
+      </div>
+    );
   if (!d || !cfg) return <div className="p-10 text-muted">불러오는 중…</div>;
 
   const off = cfg.utc_offset_hours;
@@ -101,11 +108,11 @@ export function AlertDetail() {
   };
 
   return (
-    <div className="h-screen min-h-[900px] p-6 flex flex-col gap-4">
-      <header className="flex items-center gap-4 flex-wrap">
+    <div className="page">
+      <header className="flex items-center gap-x-3 gap-y-2 flex-wrap">
         <button onClick={() => nav(-1)} className="text-muted hover:text-ink text-xl">‹</button>
-        <h1 className="text-[26px] font-bold">이상 선박 상세 분석</h1>
-        <span className="text-muted">경보 #{d.id} · 선박 {d.vessels.join(" ↔ ")} (MMSI 비공개)</span>
+        <h1 className="title">이상 선박 상세 분석</h1>
+        <span className="text-muted text-xs 2xl:text-base">경보 #{d.id} · 선박 {d.vessels.join(" ↔ ")} (MMSI 비공개)</span>
         <div className="ml-auto flex gap-2">
           <span className="pill font-semibold" style={{ color: riskColor(d.risk), borderColor: riskColor(d.risk) + "90", background: riskColor(d.risk) + "1a" }} data-testid="risk-pill">
             위험도 {d.risk} · {LEVEL_NAME[d.level]}
@@ -114,14 +121,14 @@ export function AlertDetail() {
         </div>
       </header>
 
-      <div className="grid grid-cols-[1fr_520px] gap-4 flex-1 min-h-0">
-        <div className="flex flex-col gap-4 min-h-0">
-          <div className="card relative overflow-hidden flex-[1.25] min-h-0">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_clamp(340px,31vw,520px)] gap-3 2xl:gap-4 flex-1 min-h-0">
+        <div className="flex flex-col gap-3 2xl:gap-4 min-h-0 min-w-0">
+          <div className="card relative overflow-hidden flex-[1.3] min-h-[360px] lg:min-h-0">
             <DetailMap d={d} t={t} offset={off} />
-            <div className="absolute left-4 top-4 bg-bg/90 border border-line rounded-lg px-4 py-2 font-semibold">
+            <div className="absolute left-3 top-3 bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 text-sm 2xl:text-base font-semibold">
               {d.type === "dark" ? "항적 재생 · 실제 항적 vs AI 예측 위치" : `항적 재생 · ${d.type_name} 구간`}
             </div>
-            <div className="absolute left-4 bottom-[68px] bg-bg/90 border border-line rounded-lg px-4 py-2 flex gap-4 text-[12.5px]">
+            <div className="absolute left-3 right-3 2xl:right-auto bottom-[60px] 2xl:bottom-[68px] bg-bg/90 border border-line rounded-lg px-3 py-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] 2xl:text-[12.5px]">
               <span className="flex items-center gap-2"><span className="w-6 h-[3px] bg-white" /> 실제 AIS 항적</span>
               {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-[3px] border-dashed border-[#4f8cff]" /> LSTM 예측</span>}
               {d.type === "dark" && <span className="flex items-center gap-2"><span className="w-6 border-t-2 border-dashed border-[#8fa3c4]" /> 등속 예측</span>}
@@ -130,7 +137,7 @@ export function AlertDetail() {
               {Object.keys(d.tracks).length > 1 && <span className="flex items-center gap-2"><span className="w-6 h-[3px] bg-[#a78bfa]" /> 관련 선박</span>}
               {d.route && <span className="flex items-center gap-2"><span className="w-6 h-2.5 rounded bg-[#1f4fa0]" /> 학습된 정상 항로</span>}
             </div>
-            <div className="absolute left-4 right-4 bottom-4 bg-bg/90 border border-line rounded-lg px-4 py-2.5 flex items-center gap-4">
+            <div className="absolute left-3 right-3 bottom-3 bg-bg/90 border border-line rounded-lg px-3 py-2 2xl:px-4 2xl:py-2.5 flex items-center gap-3 2xl:gap-4">
               <button onClick={() => { if (t >= range[1]) setT(playStart); setPlaying((p) => !p); }} className="text-sky-300 text-lg w-5" data-testid="play">
                 {playing ? "❚❚" : "▶"}
               </button>
@@ -146,14 +153,14 @@ export function AlertDetail() {
               <span className="text-sm tabular-nums text-ink/90">{localTime(new Date(t).toISOString(), off, false)} / ×{PLAY_SPEED}</span>
             </div>
           </div>
-          <div className="flex-1 min-h-0">
+          <div className="flex-1 min-h-[220px] lg:min-h-0">
             <TimeSeries d={d} t={t} offset={off} />
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 min-h-0 overflow-y-auto pr-1">
+        <div className="flex flex-col gap-3 min-h-0 min-w-0 lg:overflow-y-auto pr-1">
           <div className="card px-5 py-4">
-            <h2 className="text-lg font-semibold mb-3">선박 정보 (AIS 정적정보)</h2>
+            <h2 className="panel-title mb-2">선박 정보 (AIS 정적정보)</h2>
             <div className="grid grid-cols-2 gap-x-6 gap-y-2.5" data-testid="vessel-info">
               <Info k="선종" v={`${v.type_group}${v.vessel_type != null ? ` (코드 ${v.vessel_type})` : ""}`} />
               <Info k="국적 (MMSI 앞자리 기준)" v={v.flag} />
@@ -165,14 +172,14 @@ export function AlertDetail() {
           </div>
 
           <div className="card px-5 py-4">
-            <h2 className="text-lg font-semibold mb-1">AI 판단 근거 (SHAP 기여도)</h2>
+            <h2 className="panel-title mb-1">AI 판단 근거 (SHAP 기여도)</h2>
             <div className="text-muted text-xs mb-3">
               결합 모델 이상 확률 {d.probability != null ? `${(d.probability * 100).toFixed(1)}%` : "-"} · 규칙 점수 {d.rule_score} · 기여도 단위: 로그 오즈
             </div>
             <div className="flex flex-col gap-2" data-testid="shap">
               {d.shap.length === 0 && <div className="text-muted text-sm">규칙 기반 판정(정적정보 불일치)이라 SHAP 값이 없습니다. 판단 근거: {d.reasons.join(" · ")}</div>}
               {d.shap.map((s) => (
-                <div key={s.feature} className="grid grid-cols-[170px_1fr_52px] items-center gap-3 text-[14px]">
+                <div key={s.feature} className="grid grid-cols-[minmax(0,44%)_1fr_44px] items-center gap-2 2xl:gap-3 text-[12.5px] 2xl:text-[14px]">
                   <span className="truncate" title={`${s.label} = ${s.value_text}`}>{s.label} <span className="text-muted text-xs">{s.value_text}</span></span>
                   <div className="h-3 rounded-full bg-panel2 overflow-hidden">
                     <div className="h-full rounded-full bg-gradient-to-r from-[#ff8a3d] to-[#ff5a5f]" style={{ width: `${(s.contribution / shapMax) * 100}%` }} />
@@ -188,10 +195,10 @@ export function AlertDetail() {
           </div>
 
           <div className="card px-5 py-4">
-            <h2 className="text-lg font-semibold mb-2">이벤트 타임라인</h2>
+            <h2 className="panel-title mb-2">이벤트 타임라인</h2>
             <ol className="relative flex flex-col gap-1.5 pl-1" data-testid="timeline">
               {d.timeline.map((x, i) => (
-                <li key={i} className="flex items-start gap-3 text-[14px]">
+                <li key={i} className="flex items-start gap-2 2xl:gap-3 text-[12.5px] 2xl:text-[14px]">
                   <span className="mt-1.5 w-3 h-3 rounded-full shrink-0" style={{ background: DOT[x.level] }} />
                   <span className="font-semibold tabular-nums w-12">{localTime(x.ts, off, false)}</span>
                   <span>{x.text}</span>
@@ -199,13 +206,13 @@ export function AlertDetail() {
               ))}
             </ol>
             <div className="grid grid-cols-3 gap-3 mt-3" data-testid="actions">
-              <button onClick={() => act("shared")} className={`rounded-xl py-2.5 font-semibold ${status === "shared" ? "bg-info/30 text-sky-200 border border-info" : "bg-info text-white"}`}>
+              <button onClick={() => act("shared")} className={`rounded-xl py-2 2xl:py-2.5 text-[13px] 2xl:text-base font-semibold ${status === "shared" ? "bg-info/30 text-sky-200 border border-info" : "bg-info text-white"}`}>
                 {status === "shared" ? "공유됨 ✓" : "관계기관 공유"}
               </button>
-              <button onClick={() => act("false_positive")} className={`rounded-xl py-2.5 font-semibold border ${status === "false_positive" ? "border-muted text-muted" : "border-line bg-panel2"}`}>
+              <button onClick={() => act("false_positive")} className={`rounded-xl py-2 2xl:py-2.5 text-[13px] 2xl:text-base font-semibold border ${status === "false_positive" ? "border-muted text-muted" : "border-line bg-panel2"}`}>
                 {status === "false_positive" ? "오탐 처리됨 ✓" : "오탐 처리"}
               </button>
-              <button onClick={() => act("tracking")} className={`rounded-xl py-2.5 font-semibold border ${status === "tracking" ? "border-dark bg-dark/30 text-white" : "border-dark/60 bg-dark/10 text-[#ff8a8f]"}`}>
+              <button onClick={() => act("tracking")} className={`rounded-xl py-2 2xl:py-2.5 text-[13px] 2xl:text-base font-semibold border ${status === "tracking" ? "border-dark bg-dark/30 text-white" : "border-dark/60 bg-dark/10 text-[#ff8a8f]"}`}>
                 {status === "tracking" ? "집중 추적 중 ✓" : "집중 추적 지정"}
               </button>
             </div>

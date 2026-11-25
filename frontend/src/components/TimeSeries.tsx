@@ -16,10 +16,10 @@ export function TimeSeries({ d, t, offset }: { d: AlertDetail; t: number; offset
   const after = data.filter((p) => p.x >= end).map((p) => p.anomaly);
   const fmt = (v: number) => localTime(new Date(v).toISOString(), offset, false);
   return (
-    <div className="card p-5 h-full flex flex-col">
-      <div className="flex items-baseline">
-        <h2 className="text-lg font-semibold">속력(SOG)·재구성 오차 시계열</h2>
-        <span className="ml-auto text-muted text-sm">
+    <div className="card p-3 2xl:p-5 h-full flex flex-col">
+      <div className="flex items-baseline gap-3 min-w-0">
+        <h2 className="panel-title whitespace-nowrap">속력(SOG)·재구성 오차 시계열</h2>
+        <span className="ml-auto text-muted text-[11px] 2xl:text-sm truncate">
           Transformer AutoEncoder 이상 점수 · 임계값 {th.toFixed(2)} (학습 분포 95%)
         </span>
       </div>
@@ -46,7 +46,7 @@ export function TimeSeries({ d, t, offset }: { d: AlertDetail; t: number; offset
         )}
       </div>
       {data.length > 0 && (
-        <div className="flex gap-8 text-[13px] text-ink/90 mt-1 pl-8">
+        <div className="flex flex-wrap gap-x-6 gap-y-0.5 text-[11.5px] 2xl:text-[13px] text-ink/90 mt-1 pl-8">
           <span className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#79a8ff]" /> 속력(kn)
             {d.type === "dark" && ev.max_sog_before != null && ` — 소실 직전 ${Number(ev.max_sog_before).toFixed(0)}→${Number(ev.sog_before).toFixed(0)}kn`}

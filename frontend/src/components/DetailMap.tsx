@@ -26,7 +26,7 @@ function nm(a: P, b: P) {
 
 function label(html: string, color: string) {
   const el = document.createElement("div");
-  el.style.cssText = `color:${color};font-size:13px;font-weight:600;white-space:nowrap;text-shadow:0 0 4px #0a1222,0 0 4px #0a1222`;
+  el.style.cssText = `color:${color};font-size:${window.innerWidth >= 1536 ? 13 : 11.5}px;font-weight:600;white-space:nowrap;text-shadow:0 0 4px #0a1222,0 0 4px #0a1222`;
   el.innerHTML = html;
   return el;
 }
@@ -143,19 +143,19 @@ export function DetailMap({ d, t, offset }: { d: AlertDetail; t: number; offset:
     };
     const ev = d.event_details;
     if (d.type === "dark") {
-      if (t >= tStart) add(lost, `${localTime(d.start_ts, offset, false)} 신호 소실`, "#ff5a5f", "right", [-14, 0]);
+      if (t >= tStart) add(lost, `${localTime(d.start_ts, offset, false)} 신호 소실`, "#ff5a5f", "top-right", [-8, 6]);
       if (t >= tEnd) {
         add(reap, `${localTime(d.end_ts, offset, false)} 재수신 위치`, "#ff7a7f", "left", [12, 0]);
         if (dr && reap) {
           const mid: P = [(dr[0] + reap[0]) / 2, (dr[1] + reap[1]) / 2];
           const el = label(`위치 오차 ${nm(dr, reap).toFixed(1)} NM`, "#ffd23f");
           el.style.cssText += ";border:1.5px solid #ffd23f;background:#1c1a0ecc;border-radius:6px;padding:4px 10px";
-          markers.current.push(new maplibregl.Marker({ element: el, anchor: "bottom-left", offset: [10, -10] }).setLngLat(mid).addTo(m));
+          markers.current.push(new maplibregl.Marker({ element: el, anchor: "top-left", offset: [10, 10] }).setLngLat(mid).addTo(m));
         }
       }
       if (t >= tStart) {
-        add(lstm, `AI(LSTM) 예측 (${localTime(d.end_ts, offset, false)})${ev.pred_error_lstm_nm != null ? ` · 오차 ${Number(ev.pred_error_lstm_nm).toFixed(1)}NM` : ""}`, "#79a8ff", "top-right", [-10, 10]);
-        add(dr, "등속 예측 (판정 기준)", "#a9b8d3", "top-left", [10, 8]);
+        add(lstm, `AI(LSTM) 예측 (${localTime(d.end_ts, offset, false)})${ev.pred_error_lstm_nm != null ? ` · 오차 ${Number(ev.pred_error_lstm_nm).toFixed(1)}NM` : ""}`, "#79a8ff", "bottom-right", [-10, -8]);
+        add(dr, "등속 예측 (판정 기준)", "#a9b8d3", "bottom-left", [8, -8]);
       }
     }
     for (const v of Object.keys(tracks)) {

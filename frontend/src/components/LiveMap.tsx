@@ -216,29 +216,30 @@ export function LiveMap({ config, vessels, version, alerts }: Props) {
     markers.current.push(new maplibregl.Marker({ element: zoneLabel, anchor: "top-left", offset: [6, 6] })
       .setLngLat([z.bbox.lon_min, z.bbox.lat_max]).addTo(m));
     // 위치가 있는 행동 이상만, 화면에서 말풍선이 겹치면(가로 170px·세로 60px 이내) 위험도 높은 것 하나만
+    const big = window.innerWidth >= 1536; // 큰 화면만 말풍선 4개·큰 글자
     const placed: { a: AlertItem; x: number; y: number }[] = [];
     for (const a of alerts) {
       if (a.type === "static_mismatch") continue;
       const { x, y } = m.project([a.lon, a.lat]);
-      if (placed.some((p) => Math.abs(p.x - x) < 170 && Math.abs(p.y - y) < 60)) continue;
+      if (placed.some((p) => Math.abs(p.x - x) < (big ? 170 : 140) && Math.abs(p.y - y) < (big ? 60 : 48))) continue;
       placed.push({ a, x, y });
-      if (placed.length >= 4) break;
+      if (placed.length >= (big ? 4 : 3)) break;
     }
     for (const { a } of placed) {
       const el = document.createElement("div");
       const c = TYPE_COLOR[a.type];
-      el.style.cssText = `border:1.5px solid ${c};background:#0f1a2ee6;color:#e6edf7;border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.35;white-space:nowrap;cursor:pointer`;
-      el.innerHTML = `<div style="color:${c};font-weight:700;font-size:13px">⚠ ${a.type_name}</div><div>${a.vessels.join(" ↔ ")} · 위험도 ${a.risk}</div>`;
+      el.style.cssText = `border:1.5px solid ${c};background:#0f1a2e;color:#e6edf7;border-radius:8px;padding:${big ? "6px 10px" : "4px 8px"};font-size:${big ? 12 : 11}px;line-height:1.35;white-space:nowrap;cursor:pointer`;
+      el.innerHTML = `<div style="color:${c};font-weight:700;font-size:${big ? 13 : 11.5}px">⚠ ${a.type_name}</div><div>${a.vessels.join(" ↔ ")} · 위험도 ${a.risk}</div>`;
       el.onclick = () => a.id && (window.location.href = `/alerts/${a.id}`);
       markers.current.push(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -14] }).setLngLat([a.lon, a.lat]).addTo(m));
     }
   }, [alerts, config]);
 
   return (
-    <div className="card relative overflow-hidden h-full">
+    <div className="card relative overflow-hidden h-[460px] lg:h-full">
       <div ref={box} className="absolute inset-0" data-testid="live-map" />
-      <div className="absolute left-4 top-4 bg-bg/90 border border-line rounded-lg px-4 py-2 font-semibold">실시간 항적 지도</div>
-      <div className="absolute right-4 top-4 bg-bg/90 border border-line rounded-lg px-4 py-2 flex gap-4 text-[13px]">
+      <div className="absolute left-3 top-3 bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 text-sm 2xl:text-base font-semibold">실시간 항적 지도</div>
+      <div className="absolute right-3 top-3 max-w-[calc(100%-180px)] bg-bg/90 border border-line rounded-lg px-3 py-1.5 2xl:px-4 2xl:py-2 flex flex-wrap justify-end gap-x-3 gap-y-1 text-[11.5px] 2xl:text-[13px]">
         {[["정상", "#8fa3c4"], ["신호 소실", TYPE_COLOR.dark], ["접선·배회", TYPE_COLOR.loitering], ["항로 이탈", TYPE_COLOR.deviation], ["학습된 정상 항로", "#1f4fa0"]].map(([n, c]) => (
           <span key={n} className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-sm" style={{ background: c }} />
@@ -246,7 +247,7 @@ export function LiveMap({ config, vessels, version, alerts }: Props) {
           </span>
         ))}
       </div>
-      <div className="absolute right-4 bottom-3 text-[11px] text-muted/80">※ 과거 NOAA AIS를 시간순으로 재생 · 선박명은 가상 ID · 해안선 Natural Earth</div>
+      <div className="absolute right-3 bottom-2 text-[10px] 2xl:text-[11px] text-muted/80 hidden md:block">※ 과거 NOAA AIS를 시간순으로 재생 · 선박명은 가상 ID · 해안선 Natural Earth</div>
     </div>
   );
 }

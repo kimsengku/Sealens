@@ -14,7 +14,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 7: 실시간 재생(replay) + WebSocket
 - [x] Phase 8: 웹 관제 대시보드 (목업 1)
 - [x] Phase 9: 이상 선박 상세 분석 화면 (목업 2)
-- [ ] Phase 10: 모바일 PWA + 푸시 (목업 3)
+- [x] Phase 10: 모바일 PWA + 푸시 (목업 3)
+- [ ] Phase 11: 테스트·README·시연 문서 정리
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -121,6 +122,13 @@ curl -X POST localhost:8000/replay/start -H "Content-Type: application/json" -d 
 
 - 항적 재생(▶, 실제 1초 = 8분), 실제 항적 vs LSTM·등속 예측 위치, 속력·이상 점수 시계열, SHAP, 자동 요약, 타임라인
 - 조치 버튼(관계기관 공유·오탐 처리·집중 추적 지정)은 `PATCH /alerts/{id}`로 상태 저장
+
+## 모바일 알림 PWA (Phase 10)
+http://localhost:5174 (휴대폰 크기로 보려면 브라우저 개발자 도구의 기기 모드)
+
+- 경보 목록·필터·상단 알림 배너, 경보 상세(작은 지도·AI 요약·기지 거리·조치 버튼), 지도·추적 선박·설정 탭
+- 푸시: 설정 탭 → '알림 받기' → 브라우저 알림 허용 → '테스트 알림 보내기'. 재생 중 위험도 85 이상 새 경보는 자동 발송
+- VAPID 키는 처음 실행 시 `secrets/`에 생성 (git 제외)
 
 ## 폴더
 ```

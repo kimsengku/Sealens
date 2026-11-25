@@ -1,9 +1,11 @@
 {
   "name": "SeaLens 모바일 알림",
   "short_name": "SeaLens",
+  "description": "현장 경비함정·관제 담당자용 해상 이상행위 경보",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1424",
-  "theme_color": "#0b1424",
-  "lang": "ko"
+  "background_color": "#0a1222",
+  "theme_color": "#0a1222",
+  "lang": "ko",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

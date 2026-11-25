@@ -12,9 +12,9 @@ interface Props {
 export function Header({ title, subtitle, status, connected, offset, tz }: Props) {
   const live = connected && status?.running;
   return (
-    <header className="flex items-center gap-4 flex-wrap">
-      <h1 className="text-[26px] font-bold tracking-tight">{title}</h1>
-      <span className="text-muted text-sm">{subtitle}</span>
+    <header className="flex items-center gap-x-4 gap-y-2 flex-wrap">
+      <h1 className="title">{title}</h1>
+      <span className="text-muted text-xs 2xl:text-sm">{subtitle}</span>
       <div className="ml-auto flex items-center gap-2 flex-wrap">
         <span className="pill flex items-center gap-2" data-testid="live-pill">
           <span className={`w-2.5 h-2.5 rounded-full ${live ? "bg-ok shadow-[0_0_8px_#3ddc84]" : status?.loading ? "bg-dev" : "bg-muted"}`} />

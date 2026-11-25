@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api import router
+from .mobile import router as mobile_router
+from .push import router as push_router
 from .dashboard import router as dashboard_router
 from .live.routes import router as live_router
 from .db import db_status
@@ -17,6 +19,8 @@ app.add_middleware(
 app.include_router(router)
 app.include_router(live_router)
 app.include_router(dashboard_router)
+app.include_router(mobile_router)
+app.include_router(push_router)
 
 
 @app.get("/health")

@@ -80,3 +80,22 @@ dashboard:                # 관제 화면 표시 설정 (해역에 따라 바꿈
     name: "집중 감시구역 (사용자 지정)"
     bbox: {lat_min: 33.25, lat_max: 33.55, lon_min: -118.75, lon_max: -118.35}
   min_risk: 50            # KPI·차트에 셀 경보 (주의 이상)
+
+mobile:                   # 모바일 알림 앱 (목업 3)
+  push_min_risk: 85       # 이 이상(매우 높음)이면 Web Push 발송
+  push_subject: "mailto:dev@sealens.local"   # VAPID 연락처 (개발용 가상 주소)
+  patrol_base:            # 거리·도착 예상 계산 기준 (아군 함정 실시간 위치 데이터가 없어 기지 기준, DECISIONS.md)
+    name: "경비함정 기지 (롱비치)"
+    lat: 33.72
+    lon: -118.24
+    speed_kn: 20
+  places:                 # "○○ 남서 18NM" 위치 표기 기준점 (부산 해역이면 부산항·거제·대마도 등으로 교체)
+    - {name: "롱비치항", lat: 33.75, lon: -118.21}
+    - {name: "LA항", lat: 33.73, lon: -118.27}
+    - {name: "산타카탈리나섬", lat: 33.39, lon: -118.42}
+    - {name: "샌클레멘테섬", lat: 32.90, lon: -118.50}
+    - {name: "샌디에이고", lat: 32.70, lon: -117.17}
+    - {name: "샌타바버라", lat: 34.40, lon: -119.69}
+    - {name: "벤투라", lat: 34.27, lon: -119.29}
+    - {name: "산타크루즈섬", lat: 34.00, lon: -119.75}
+    - {name: "샌니컬러스섬", lat: 33.25, lon: -119.50}

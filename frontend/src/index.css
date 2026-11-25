@@ -7,5 +7,12 @@
 html, body, #root { height: 100%; }
 body { @apply bg-bg text-ink font-sans antialiased; }
 .card { @apply bg-panel border border-line rounded-2xl; }
-.pill { @apply px-4 py-1.5 rounded-full border border-line bg-panel text-sm text-ink/90; }
+.pill { @apply px-3 py-1 2xl:px-4 2xl:py-1.5 rounded-full border border-line bg-panel text-xs 2xl:text-sm text-ink/90 whitespace-nowrap; }
+/* 화면 높이: 넓은 화면은 창에 딱 맞추고, 좁은 화면(1024px 미만)은 세로로 쌓아 스크롤 */
+.page { @apply flex flex-col gap-3 p-3 2xl:gap-4 2xl:p-6 lg:h-screen lg:min-h-[620px]; }
+.title { @apply text-xl font-bold tracking-tight 2xl:text-[26px]; }
+.panel-title { @apply text-[15px] font-semibold 2xl:text-lg; }
 .maplibregl-ctrl-attrib { display: none; }
+
+/* 경보 말풍선·지명은 deck.gl 그림층보다 위 */
+.maplibregl-marker { z-index: 5; }

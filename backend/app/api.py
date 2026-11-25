@@ -15,7 +15,7 @@ router = APIRouter()
 
 TYPE_NAMES = {"dark": "AIS 신호 소실", "rendezvous": "선박 간 접선 의심", "deviation": "정상 항로 이탈",
               "loitering": "장시간 배회", "static_mismatch": "정적정보 불일치"}
-STATUS = Literal["new", "ack", "false_positive", "tracking", "shared"]
+STATUS = Literal["new", "ack", "false_positive", "tracking", "shared", "dispatched", "vhf"]
 
 LIST_SQL = """
 SELECT a.id, e.type, e.masked_ids, a.risk, a.level, a.alert, a.status, e.start_ts, e.end_ts,

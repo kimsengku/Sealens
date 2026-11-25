@@ -26,3 +26,6 @@ data/processed/
 
 # Playwright MCP 작업 파일
 .playwright-mcp/
+
+# 비밀 키 (VAPID 등)
+secrets/
