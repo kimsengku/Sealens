@@ -1416,5 +1416,12 @@
       "last_detect_sec": 0.607
     },
     "measured_at": "2026-11-24T11:47:03+00:00"
+  },
+  "phase11_verify": {
+    "passed": 32,
+    "total": 32,
+    "failed": [],
+    "elapsed_sec": 53.0,
+    "measured_at": "2026-11-25T02:06:42+00:00"
   }
 }

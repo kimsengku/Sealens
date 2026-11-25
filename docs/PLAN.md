@@ -1,5 +1,7 @@
 # SeaLens 개발 계획 (Phase 0)
 
+> **진행 결과 (2026-11-25): Phase 0~11 완료.** 계획과 달라진 점은 `DECISIONS.md`, 실측은 `results/RESULTS.md`. 시연 해역은 데이터 확보 문제로 NOAA(LA/롱비치)
+
 기준 자료: `docs/overview.pdf`(개요서), `docs/mockups/01_dashboard.png`·`02_detail.png`·`03_mobile.png`, `CLAUDE.md`
 최종 산출물 정리 기준: `docs/result_report_template.pdf`
 

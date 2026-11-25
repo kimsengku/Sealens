@@ -90,3 +90,36 @@ docs/results/  metrics.json, RESULTS.md, img/
 | coverage_cells | 격자, 평균 수신 간격, 수신 양호 여부 |
 | events | 유형, 선박(들), 시작·끝, 위치, 세부값(JSON) |
 | alerts | 이벤트, 위험도, SHAP(JSON), 요약문, 상태(신규/확인/오탐/추적) |
+
+## 최종 구현 (Phase 11 기준)
+
+```mermaid
+flowchart TB
+  subgraph Offline[오프라인 학습·평가 (.venv, GPU 선택)]
+    A[ml.data.ingest<br/>정제·항해 분할·가명] --> B[ml.routes<br/>HDBSCAN 항로 138]
+    A --> C[ml.coverage<br/>수신 품질 격자]
+    A --> D[ml.anchorage<br/>항만·정박지]
+    A --> E[ml.evaluate<br/>합성 이상 → LSTM·TAE·IF·GBM]
+  end
+  subgraph Backend[backend 컨테이너 (Python 3.12, PyTorch CPU)]
+    R[live.engine<br/>replay ×8 · 10분 주기 탐지] --> S[rules 5종] --> T[scoring<br/>위험도·SHAP·요약]
+    T --> U[(PostGIS<br/>events·alerts·kpi·push_subscriptions)]
+    T --> V[WebSocket /ws]
+    T --> W[Web Push]
+    X[REST API<br/>alerts·search·stats·map·mobile·replay·config]
+  end
+  B & C & D & E -. ml/artifacts .-> Backend
+  V --> F[frontend :5173<br/>관제·분석·이력·통계·설정]
+  X --> F
+  W --> G[mobile-pwa :5174<br/>경보·상세·조치·설정]
+  X --> G
+```
+
+| 구성 요소 | 위치 | 비고 |
+|---|---|---|
+| 규칙 5종 | `backend/app/rules/` | 임계값 `backend/app/config/thresholds.yaml` |
+| 위험도·SHAP·요약 | `backend/app/scoring/` | 결합 모델 `ml/artifacts/models/hybrid_gbm.joblib` |
+| 실시간 재생 | `backend/app/live/` | WebSocket `snapshot·positions·alert·status·pong` |
+| API | `backend/app/api.py`, `dashboard.py`, `insights.py`, `mobile.py`, `push.py` | http://localhost:8000/docs |
+| 학습 산출물 | `ml/artifacts/` | 항로·커버리지·정박지 GeoJSON, 모델(`*.pt`, `*.joblib`은 git 제외) |
+| 점검 | `scripts/verify.py` | 32항목 |

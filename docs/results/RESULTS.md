@@ -306,3 +306,12 @@ F1 평균 0.879, 최소 0.865, 최대 0.890 (목표 0.85)
 - 실시간 재생 중 고위험 경보 5건에서 발송 로직 자동 실행 확인(당시 구독 0건이라 발송 0건, `GET /replay/status`의 push_log)
 - 실제 기기 수신 확인은 사용자 브라우저에서 진행 (아래 '푸시 수신 확인')
 <!-- phase10_mobile:end -->
+
+<!-- phase11_verify:start -->
+## Phase 11 · 전체 점검
+측정: `python scripts/verify.py` · 32/32 통과 · 53.0초 · 2026-11-25T02:06:42+00:00
+
+- Docker 서비스 4개, 백엔드 테스트 37개(DB 포함), ML 테스트 23개, 관제 웹·모바일 빌드
+- API 10개·화면 6개 응답, WebSocket snapshot·ping/pong, 단계별 실측 기록 8개, 결합 모델 F1 ≥ 0.85
+- 문서(README·DEMO·REPORT_MATERIALS)에 적은 대표 수치 31개를 metrics.json과 대조 → 모두 일치
+<!-- phase11_verify:end -->
