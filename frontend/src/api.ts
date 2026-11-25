@@ -80,12 +80,48 @@ export interface MapConfig {
   routes: { type: "FeatureCollection"; features: RouteFeature[] };
 }
 
+export interface ShapItem {
+  feature: string;
+  label: string;
+  value: number;
+  value_text: string;
+  contribution: number;
+}
+
 export interface AlertDetail extends AlertItem {
   tracks: Record<string, [string, number, number, number | null][]>;
-  points?: { lost: [number, number]; reappear: [number, number]; predicted: [number, number] };
+  points?: {
+    lost: [number, number];
+    reappear: [number, number];
+    predicted: [number, number];
+    predicted_method?: string;
+    dead_reckoning?: [number | null, number | null];
+    lstm?: [number | null, number | null];
+  };
   route?: { route_id: string; width_nm: number; coords: [number, number][] };
-  event_details: Record<string, unknown>;
+  event_details: Record<string, number | string | null | undefined>;
+  series?: { ts: string; sog: number | null; missing: number; anomaly: number }[];
+  series_anomaly_threshold?: number;
+  vessel: { masked_id: string; type_group: string; vessel_type: number | null; length_m: number | null; width_m: number | null; flag: string; mmsi: string };
+  history: { days: number; by_type: Partial<Record<EventType, number>> };
+  timeline: { ts: string; level: "info" | "warn" | "danger"; text: string }[];
+  nearby_slow: string[];
+  night?: boolean;
+  probability: number | null;
+  method: string;
+  rule_score: number;
+  shap: ShapItem[];
 }
+
+export async function patchStatus(id: number, status: string): Promise<{ id: number; status: string }> {
+  const r = await fetch(`${API}/alerts/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+  if (!r.ok) throw new Error(`status ${r.status}`);
+  return r.json();
+}
+
+export const STATUS_NAME: Record<string, string> = {
+  new: "신규", ack: "확인", false_positive: "오탐 처리됨", tracking: "집중 추적 중", shared: "관계기관 공유됨",
+};
 
 export const API = "/api";
 

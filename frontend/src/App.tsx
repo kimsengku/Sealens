@@ -1,24 +1,21 @@
-import { BrowserRouter, Route, Routes, useParams } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Dashboard } from "./pages/Dashboard";
+import { AlertDetail, AnalysisIndex } from "./pages/AlertDetail";
 
-function Placeholder({ title }: { title: string }) {
-  const { id } = useParams();
-  return (
-    <div className="p-10 text-muted">
-      {title} {id ? `#${id}` : ""} — 다음 단계에서 구현
-    </div>
-  );
+function Placeholder() {
+  return <div className="p-10 text-muted">준비 중인 메뉴입니다. (관제·분석 화면을 이용해 주세요)</div>;
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Layout>
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/alerts/:id" element={<Placeholder title="이상 선박 상세 분석 (Phase 9)" />} />
-          <Route path="*" element={<Placeholder title="준비 중인 메뉴" />} />
+          <Route path="/analysis" element={<AnalysisIndex />} />
+          <Route path="/alerts/:id" element={<AlertDetail />} />
+          <Route path="*" element={<Placeholder />} />
         </Routes>
       </Layout>
     </BrowserRouter>

@@ -13,7 +13,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 6: 위험도·SHAP·자동 요약
 - [x] Phase 7: 실시간 재생(replay) + WebSocket
 - [x] Phase 8: 웹 관제 대시보드 (목업 1)
-- [ ] Phase 9: 이상 선박 상세 분석 화면 (목업 2)
+- [x] Phase 9: 이상 선박 상세 분석 화면 (목업 2)
+- [ ] Phase 10: 모바일 PWA + 푸시 (목업 3)
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -112,6 +113,14 @@ curl -X POST localhost:8000/replay/start -H "Content-Type: application/json" -d 
 
 - 지도: MapLibre(오프라인 해안선 `frontend/public/land.geojson`, 다시 만들기 `cd frontend && npm run land`) + deck.gl
 - 개발 중에는 `frontend/` 소스가 컨테이너에 연결되어 저장하면 바로 반영됨
+
+## 이상 선박 상세 분석 (Phase 9)
+대시보드에서 경보를 누르거나 왼쪽 메뉴 '분석' → http://localhost:5173/alerts/{id}
+
+![상세 분석](docs/results/img/phase9_detail_dark.png)
+
+- 항적 재생(▶, 실제 1초 = 8분), 실제 항적 vs LSTM·등속 예측 위치, 속력·이상 점수 시계열, SHAP, 자동 요약, 타임라인
+- 조치 버튼(관계기관 공유·오탐 처리·집중 추적 지정)은 `PATCH /alerts/{id}`로 상태 저장
 
 ## 폴더
 ```

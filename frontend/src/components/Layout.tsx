@@ -1,15 +1,16 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { ReactNode } from "react";
 
 const MENU = [
-  { to: "/", label: "관제" },
-  { to: "/analysis", label: "분석" },
+  { to: "/", label: "관제", match: undefined as string | undefined },
+  { to: "/analysis", label: "분석", match: "/alerts" },
   { to: "/history", label: "이력" },
   { to: "/stats", label: "통계" },
   { to: "/settings", label: "설정" },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
+  const loc = useLocation();
   return (
     <div className="flex h-full min-h-screen">
       <aside className="w-[72px] shrink-0 border-r border-line bg-bg flex flex-col items-center py-4 gap-3">
@@ -21,8 +22,8 @@ export function Layout({ children }: { children: ReactNode }) {
             key={m.to}
             to={m.to}
             end={m.to === "/"}
-            className={({ isActive }) =>
-              `w-14 py-2.5 rounded-xl text-center text-[13px] ${isActive ? "bg-panel2 text-sky-300" : "text-muted hover:text-ink"}`
+            className={({ isActive: a }) => { const isActive = a || (!!m.match && loc.pathname.startsWith(m.match)); return (
+              `w-14 py-2.5 rounded-xl text-center text-[13px] ${isActive ? "bg-panel2 text-sky-300" : "text-muted hover:text-ink"}`); }
             }
           >
             {m.label}
