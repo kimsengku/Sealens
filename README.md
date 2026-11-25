@@ -12,7 +12,8 @@ AIS 항적 빅데이터 기반 AI 해상 이상행위 탐지 및 실시간 보�
 - [x] Phase 5: AI 모델 + 합성 이상 데이터 + 평가 (F1 0.882)
 - [x] Phase 6: 위험도·SHAP·자동 요약
 - [x] Phase 7: 실시간 재생(replay) + WebSocket
-- [ ] Phase 8: 웹 관제 대시보드
+- [x] Phase 8: 웹 관제 대시보드 (목업 1)
+- [ ] Phase 9: 이상 선박 상세 분석 화면 (목업 2)
 
 ## 실행 방법
 1. Docker Desktop 실행 → 왼쪽 아래 **Engine running** 확인
@@ -103,6 +104,14 @@ curl -X POST localhost:8000/replay/start -H "Content-Type: application/json" -d 
 | `GET /alerts?source=live` | 재생 중 발생한 경보 |
 
 측정: `.venv\Scripts\python -m backend.app.replay --speed 8 --hours 6` (엔진 벤치마크), `.venv\Scripts\python -m backend.app.live.ws_check` (WebSocket 지연, 서버 실행 중)
+
+## 웹 관제 대시보드 (Phase 8)
+`docker compose up --build` 후 http://localhost:5173 — 재생이 멈춰 있으면 화면이 자동으로 ×8 재생을 시작한다.
+
+![관제 대시보드](docs/results/img/phase8_dashboard.png)
+
+- 지도: MapLibre(오프라인 해안선 `frontend/public/land.geojson`, 다시 만들기 `cd frontend && npm run land`) + deck.gl
+- 개발 중에는 `frontend/` 소스가 컨테이너에 연결되어 저장하면 바로 반영됨
 
 ## 폴더
 ```

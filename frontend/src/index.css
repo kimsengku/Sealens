@@ -1,11 +1,11 @@
-:root {
-  --bg: #0b1424;
-  --panel: #111d33;
-  --text: #e6edf7;
-  --muted: #8a9bb8;
-  --ok: #3ddc84;
-  --danger: #ff5a5f;
-  color-scheme: dark;
-  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-}
-body { margin: 0; background: var(--bg); color: var(--text); }
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+.card { @apply bg-panel border border-line rounded-2xl; }
+.pill { @apply px-4 py-1.5 rounded-full border border-line bg-panel text-sm text-ink/90; }
+.maplibregl-ctrl-attrib { display: none; }

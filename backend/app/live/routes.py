@@ -12,11 +12,14 @@ router = APIRouter()
 class StartBody(BaseModel):
     speed: float | None = Field(None, gt=0, le=600)
     start_ts: str | None = None
+    if_not_running: bool = False  # 화면 자동 시작용: 이미 재생 중이면 그대로 둠
 
 
 @router.post("/replay/start")
 async def replay_start(body: StartBody | None = None) -> dict:
     body = body or StartBody()
+    if body.if_not_running and (service.running or service.loading):
+        return service.status()
     try:
         await service.start(body.speed, body.start_ts)
     except Exception as exc:  # noqa: BLE001

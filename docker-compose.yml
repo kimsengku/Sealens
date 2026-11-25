@@ -32,6 +32,10 @@ services:
     build: ./frontend
     environment:
       API_TARGET: http://backend:8000
+      VITE_POLL: "1"            # Windows 폴더 연결에서 파일 변경 감지
+    volumes:
+      - ./frontend:/srv/app          # 소스 연결 → 저장하면 바로 반영
+      - /srv/app/node_modules     # 의존성은 컨테이너 것 사용
     ports: ["5173:5173"]
     depends_on: [backend]
 
@@ -39,6 +43,10 @@ services:
     build: ./mobile-pwa
     environment:
       API_TARGET: http://backend:8000
+      VITE_POLL: "1"            # Windows 폴더 연결에서 파일 변경 감지
+    volumes:
+      - ./mobile-pwa:/srv/app          # 소스 연결 → 저장하면 바로 반영
+      - /srv/app/node_modules     # 의존성은 컨테이너 것 사용
     ports: ["5174:5174"]
     depends_on: [backend]
 

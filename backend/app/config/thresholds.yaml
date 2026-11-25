@@ -72,3 +72,11 @@ live:                     # 실시간 재생(replay) — 과거 데이터를 시
   detect_every_min: 10    # 시뮬레이션 시간 10분마다 탐지
   rescore_risk_delta: 10  # 이미 낸 경보는 위험도가 이만큼 오를 때만 갱신
   min_alert_risk: 50      # 이 이상(주의 이상)만 화면·DB로 보냄
+
+dashboard:                # 관제 화면 표시 설정 (해역에 따라 바꿈)
+  region_name: "미국 서해안 · LA/롱비치 접근 수역"   # 부산 데이터 적용 시 "대한해협 · 부산 남방 감시구역"
+  time_zone_label: "PST"
+  focus_zone:             # 집중 감시구역 (사용자 지정, 목업 1 점선 사각형)
+    name: "집중 감시구역 (사용자 지정)"
+    bbox: {lat_min: 33.25, lat_max: 33.55, lon_min: -118.75, lon_max: -118.35}
+  min_risk: 50            # KPI·차트에 셀 경보 (주의 이상)

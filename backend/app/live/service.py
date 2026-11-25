@@ -30,6 +30,7 @@ class LiveService:
         self.alerts_sent: list[dict] = []
         self._resources = None
         self.error: str | None = None
+        self.start_clock: pd.Timestamp | None = None
 
     # ---------- 자원 (첫 시작 때 한 번 읽음) ----------
     def _load(self):
@@ -69,6 +70,7 @@ class LiveService:
             self.loading, self.error = False, f"{type(exc).__name__}: {exc}"
             raise
         self.loading = False
+        self.start_clock = start
         self.alerts_sent = []
         self.running = True
         self.task = asyncio.create_task(self._loop())
@@ -134,6 +136,7 @@ class LiveService:
         return {
             "running": self.running, "loading": self.loading, "error": self.error, "speed": self.speed,
             "clock": self.replay.clock.isoformat() if self.replay else None,
+            "start_clock": self.start_clock.isoformat() if self.start_clock is not None else None,
             "active_vessels": e.active_vessels(self.replay.clock) if e else 0,
             "tracked_vessels": len(e.latest) if e else 0,
             "messages": st.messages if st else 0, "alerts": len(self.alerts_sent),
