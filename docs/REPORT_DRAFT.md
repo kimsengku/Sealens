@@ -51,7 +51,7 @@
 
 ## 작품 구성도
 
-- 이미지: `docs/results/img/report_architecture.png` 그대로 삽입
+- 이미지: `docs/results/img/report_architecture_mono.png` 삽입 (흑백판, 컬러판은 report_architecture.png)
 - 캡션: "그림 1. SeaLens 작품 구성도 — 데이터 수집·정제 → 정상 패턴 학습·AI 모델 → 실시간 탐지·위험도 산출 → 관제·현장 대응"
 
 ---

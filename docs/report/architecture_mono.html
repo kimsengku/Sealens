@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>SeaLens 작품 구성도 (흑백)</title>
+<!-- 결과보고서 '작품 구성도'용 흑백판. 캡처: 1600×1000 -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; color: #111; font-family: "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+  .page { width: 1600px; padding: 48px 56px 40px; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #111; padding-bottom: 14px; margin-bottom: 40px; }
+  .head h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+  .head p { font-size: 15px; color: #555; }
+
+  .flow { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1.35fr 44px 1fr; align-items: stretch; }
+
+  .frame { border: 1px solid #111; position: relative; padding: 30px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .label { position: absolute; top: -11px; left: 14px; background: #fff; padding: 0 8px; font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
+  .label span { font-family: "Consolas", "SF Mono", monospace; font-weight: 400; color: #666; margin-right: 6px; }
+
+  .node { border: 1px solid #bbb; padding: 12px 14px; background: #fff; }
+  .node h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .node p { font-size: 13px; color: #444; line-height: 1.5; }
+  .node .val { display: block; margin-top: 6px; font-family: "Consolas", "SF Mono", monospace; font-size: 12px; color: #111; }
+  .node.key { border: 1.5px solid #111; }
+
+  .arrow { display: flex; align-items: center; justify-content: center; }
+  .arrow svg { width: 44px; height: 14px; }
+
+  .rules { border: 1px solid #bbb; }
+  .rules h3 { font-size: 15px; font-weight: 700; padding: 12px 14px 8px; }
+  .rules ol { list-style: none; counter-reset: r; }
+  .rules li { counter-increment: r; display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; border-top: 1px solid #ddd; padding: 8px 14px; font-size: 13px; align-items: baseline; }
+  .rules li::before { content: counter(r, decimal-leading-zero); font-family: "Consolas", monospace; font-size: 11px; color: #777; }
+  .rules li b { font-weight: 600; }
+  .rules li small { font-size: 12px; color: #666; }
+
+  .metrics { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #111; }
+  .metrics div { padding: 16px 20px; border-left: 1px solid #111; }
+  .metrics div:first-child { border-left: none; }
+  .metrics b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+  .metrics span { font-size: 13px; color: #555; }
+
+  .foot { margin-top: 14px; font-size: 12px; color: #777; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>SeaLens 작품 구성도</h1>
+    <p>AI 기반 해상 이상행위 탐지·관제 플랫폼</p>
+  </div>
+
+  <div class="flow">
+    <div class="frame">
+      <div class="label"><span>01</span>데이터 수집·정제</div>
+      <div class="node"><h3>AIS 원본 데이터</h3><p>NOAA MarineCadastre<br/>2023.01.01 ~ 01.07</p><span class="val">55,774,952행</span></div>
+      <div class="node"><h3>정제 · 항해 분할</h3><p>해역 추출, 이상 좌표·속력·<br/>위치 튐 제거, 항해 단위 분리</p><span class="val">2,216,035행 · 980척</span></div>
+      <div class="node"><h3>가명 처리</h3><p>MMSI·선박명 → 가상 ID<br/>(예: C-0217)</p></div>
+      <div class="node"><h3>공간 DB</h3><p>PostgreSQL + PostGIS</p></div>
+    </div>
+
+    <div class="arrow"><svg viewBox="0 0 44 14"><line x1="4" y1="7" x2="36" y2="7" stroke="#111" stroke-width="1.5"/><path d="M34 2 L41 7 L34 12" fill="none" stroke="#111" stroke-width="1.5"/></svg></div>
+
+    <div class="frame">
+      <div class="label"><span>02</span>정상 패턴 학습</div>
+      <div class="node"><h3>정상 항로</h3><p>선종별 항로 군집(HDBSCAN),<br/>차선 중심선·폭</p><span class="val">항로 138개</span></div>
+      <div class="node"><h3>수신 커버리지 맵</h3><p>격자별 수신 간격·공백률<br/>→ 자연 음영 구분</p></div>
+      <div class="node"><h3>합성 이상 데이터</h3><p>정상 항적에 소실·이탈·<br/>접선·배회 패턴 주입</p></div>
+      <div class="node key"><h3>AI 모델</h3><p>LSTM 항적 예측<br/>Transformer AutoEncoder<br/>Isolation Forest → 결합 모델</p></div>
+    </div>
+
+    <div class="arrow"><svg viewBox="0 0 44 14"><line x1="4" y1="7" x2="36" y2="7" stroke="#111" stroke-width="1.5"/><path d="M34 2 L41 7 L34 12" fill="none" stroke="#111" stroke-width="1.5"/></svg></div>
+
+    <div class="frame">
+      <div class="label"><span>03</span>실시간 탐지 · 위험도 산출</div>
+      <div class="node"><h3>실시간 재생</h3><p>과거 AIS를 시간순 ×8 재생, 10분마다 탐지</p></div>
+      <div class="rules">
+        <h3>이상행위 탐지 5종</h3>
+        <ol>
+          <li><b>AIS 신호 의도적 소실</b><small>수신 양호 해역 30분↑</small></li>
+          <li><b>선박 간 해상 접선</b><small>500m · 3kn 이하</small></li>
+          <li><b>정상 항로 이탈</b><small>차선 중심 2NM↑</small></li>
+          <li><b>장시간 배회</b><small>2시간 · 3NM 내</small></li>
+          <li><b>정적정보 불일치</b><small>선종 vs 운항 패턴</small></li>
+        </ol>
+      </div>
+      <div class="node key"><h3>위험도 0~100 · 판단 근거</h3><p>규칙 점수 + AI 이상 점수 결합<br/>SHAP 기여도 · 자동 요약문</p></div>
+    </div>
+
+    <div class="arrow"><svg viewBox="0 0 44 14"><line x1="4" y1="7" x2="36" y2="7" stroke="#111" stroke-width="1.5"/><path d="M34 2 L41 7 L34 12" fill="none" stroke="#111" stroke-width="1.5"/></svg></div>
+
+    <div class="frame">
+      <div class="label"><span>04</span>관제 · 현장 대응</div>
+      <div class="node"><h3>관제 대시보드</h3><p>실시간 지도, 위험도순 경보,<br/>시간대·유형별 통계</p></div>
+      <div class="node"><h3>상세 분석</h3><p>실제 vs 예측 항적,<br/>판단 근거, 조치 기록</p></div>
+      <div class="node"><h3>이력 · 통계 · 설정</h3><p>경보 검색, 성능, 재생 제어</p></div>
+      <div class="node key"><h3>모바일 알림 앱</h3><p>고위험 경보 푸시,<br/>출동 · 추적 · 오탐 신고</p></div>
+    </div>
+  </div>
+
+
+  <div class="metrics">
+    <div><b>F1 0.882</b><span>이상 탐지 정확도 (목표 0.85)</span></div>
+    <div><b>184 → 2건</b><span>항로 이탈 오탐 감소 (규칙 → 결합)</span></div>
+    <div><b>0.426 NM</b><span>21분 항적 예측 오차</span></div>
+    <div><b>7,498 msg/s</b><span>실시간 처리량</span></div>
+  </div>
+  <div class="foot"><span>수치: 합성 이상 시험 및 실측 결과</span><span>AIS: NOAA MarineCadastre · 지도: Natural Earth</span></div>
+</div>
+</body>
+</html>
